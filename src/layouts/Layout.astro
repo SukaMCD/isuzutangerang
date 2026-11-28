@@ -12,6 +12,8 @@ interface Props {
   hideNav?: boolean;
   hideFooter?: boolean;
   hideFloatingWa?: boolean;
+  noindex?: boolean;
+  ogImage?: string;
   schema?: Record<string, any>;
 }
 
@@ -22,11 +24,14 @@ const {
   hideNav = false,
   hideFooter = false,
   hideFloatingWa = false,
+  noindex = false,
+  ogImage = '/images/cars/giga-fvr.webp',
   schema
 } = Astro.props;
 
 const siteUrl = Astro.site ? Astro.site.origin : 'https://isuzutangerang.id';
 const canonicalURL = new URL(Astro.url.pathname, siteUrl).href;
+const ogImageURL = new URL(ogImage, siteUrl).href;
 
 const defaultSchema = {
   '@context': 'https://schema.org',
@@ -94,7 +99,7 @@ const defaultSchema = {
 
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
     <meta name="author" content={`${salesData.name} - ${salesData.dealerGroup} (${salesData.dealer})`} />
 
     <meta property="og:type" content="website" />
@@ -103,6 +108,12 @@ const defaultSchema = {
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageURL} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
