@@ -4,33 +4,35 @@ import { salesData, getWhatsAppLink } from '../../data/sales';
 const waBase = getWhatsAppLink(`Halo Pak ${salesData.name}, saya ingin minta penawaran harga dan simulasi kredit unit Isuzu.`);
 ---
 
-<section class="bg-white py-14 sm:py-16">
-  <div class="max-w-360 mx-auto px-4 sm:px-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6 border border-concrete rounded-lg p-6 sm:p-10 bg-off-white">
-    <div class="space-y-2 max-w-2xl">
-      <div class="text-[11px] font-bold uppercase tracking-wider text-brand-red">{salesData.dealerGroup}, Tangerang</div>
-      <h2 class="font-display text-2xl sm:text-3xl font-black tracking-tight text-anthracite">
-        Minta Hitungan Kredit dan Paket Karoseri
-      </h2>
-      <p class="text-[#475569] text-[14px] leading-relaxed">
-        Konsultasikan kebutuhan tonase, ukuran box atau bak, dan estimasi DP bersama {salesData.name}.
-      </p>
-    </div>
+<section class="bg-white py-12 sm:py-16">
+  <div class="max-w-360 mx-auto px-4 sm:px-6">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border border-concrete rounded-2xl p-6 sm:p-10 bg-off-white">
+      <div class="space-y-2 max-w-2xl">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-brand-red">{salesData.dealerGroup}, Tangerang</div>
+        <h2 class="font-display text-2xl sm:text-3xl font-black tracking-tight text-anthracite">
+          Minta Hitungan Kredit dan Paket Karoseri
+        </h2>
+        <p class="text-[#475569] text-[14px] leading-relaxed">
+          Konsultasikan kebutuhan tonase, ukuran box atau bak, dan estimasi DP bersama {salesData.name}.
+        </p>
+      </div>
 
-    <div class="flex flex-col sm:flex-row gap-3 shrink-0">
-      <a
-        href={waBase}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center justify-center bg-brand-red hover:bg-brand-red-dark text-white px-6 py-3.5 rounded font-bold text-[13.5px] transition-colors"
-      >
-        Chat WA: {salesData.whatsappDisplay}
-      </a>
-      <a
-        href="/pricelist/"
-        class="inline-flex items-center justify-center bg-white border border-concrete hover:border-anthracite text-anthracite px-6 py-3.5 rounded font-bold text-[13.5px] transition-colors"
-      >
-        Lihat Daftar Harga
-      </a>
+      <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+        <a
+          href={waBase}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center bg-brand-red hover:bg-anthracite text-white px-6 py-3.5 rounded-full font-bold text-[13.5px] transition-colors"
+        >
+          Chat WA: {salesData.whatsappDisplay}
+        </a>
+        <a
+          href="/pricelist/"
+          class="inline-flex items-center justify-center bg-white border border-concrete hover:border-anthracite text-anthracite px-6 py-3.5 rounded-full font-bold text-[13.5px] transition-colors"
+        >
+          Lihat Daftar Harga
+        </a>
+      </div>
     </div>
   </div>
 </section>

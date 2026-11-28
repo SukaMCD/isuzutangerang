@@ -11,15 +11,17 @@ interface Props {
   currentPath?: string;
   hideNav?: boolean;
   hideFooter?: boolean;
+  hideFloatingWa?: boolean;
   schema?: Record<string, any>;
 }
 
 const {
-  title = 'Isuzu Tangerang | TMS Isuzu Bitung, Promo & Kredit Truk Isuzu - Adi Pratama',
-  description = 'Sales Consultant TMS Isuzu Bitung Tangerang (PT. Karabha Perkasa). Konsultasi harga OTR, promo kredit, dan karoseri Isuzu Traga, Elf, Giga, dan MU-X bersama Adi Pratama.',
+  title = 'Dealer Resmi Isuzu Tangerang | Promo & Kredit - Adi Pratama',
+  description = 'Sales Consultant TMS Isuzu Bitung Tangerang (PT. Karabha Perkasa). Konsultasi harga OTR, promo kredit, dan karoseri Isuzu Traga, Elf, Giga, dan Bus bersama Adi Pratama.',
   currentPath = '/',
   hideNav = false,
   hideFooter = false,
+  hideFloatingWa = false,
   schema
 } = Astro.props;
 
@@ -114,7 +116,7 @@ const defaultSchema = {
       <slot />
     </main>
     {!hideFooter && <Footer />}
-    <WhatsAppFloating />
+    {!hideFloatingWa && <WhatsAppFloating />}
     <script>
       document.addEventListener('dragstart', (e) => {
         const target = e.target;

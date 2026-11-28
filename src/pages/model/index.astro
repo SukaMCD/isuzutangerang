@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import { carsData } from '../../data/cars';
 import { salesData, getWhatsAppLink } from '../../data/sales';
@@ -49,39 +50,42 @@ const segments = [
       </div>
 
       <!-- Units Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="model-grid">
-        {carsData.map((car) => (
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6" id="model-grid">
+        {carsData.map((car, idx) => (
           <article
             data-model-seg={car.segment}
             class="model-card group bg-white border border-concrete hover:border-anthracite/35 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-200 hover:shadow-lg"
           >
-            <div class="p-6 pb-4">
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">{car.category}</span>
+            <div class="p-3.5 sm:p-6 pb-3 sm:pb-4">
+              <div class="flex items-center justify-between gap-1.5 mb-2 sm:mb-3">
+                <span class="text-[9px] sm:text-[11px] font-bold uppercase tracking-wider text-[#64748B] truncate">{car.category}</span>
                 {car.badge && (
-                  <span class="text-[10px] font-bold uppercase tracking-wider text-anthracite bg-[#F1F5F9] px-2.5 py-1 rounded-full">
+                  <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider text-anthracite bg-[#F1F5F9] px-2.5 py-1 rounded-full shrink-0">
                     {car.badge}
                   </span>
                 )}
               </div>
 
-              <a href={`/model/${car.slug}/`} class="h-44 w-full flex items-center justify-center my-2 p-2">
-                <img
+              <a href={`/model/${car.slug}/`} class="h-24 sm:h-44 w-full flex items-center justify-center my-1.5 sm:my-2 p-1 sm:p-2">
+                <Image
                   src={car.gridImage ?? car.image}
                   alt={car.name}
+                  width={531}
+                  height={301}
                   class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300"
-                  loading="lazy"
+                  loading={idx < 3 ? 'eager' : 'lazy'}
                 />
               </a>
 
-              <a href={`/model/${car.slug}/`} class="block mt-2">
-                <h2 class="font-display text-xl font-black text-anthracite group-hover:text-brand-red transition-colors leading-snug">
+              <a href={`/model/${car.slug}/`} class="block mt-1.5 sm:mt-2">
+                <h2 class="font-display text-[14px] sm:text-xl font-black text-anthracite group-hover:text-brand-red transition-colors leading-snug">
                   {car.name}
                 </h2>
               </a>
-              <p class="text-[13px] text-[#64748B] mt-1 leading-relaxed">{car.tagline}</p>
+              <p class="hidden sm:block text-[13px] text-[#64748B] mt-1 leading-relaxed">{car.tagline}</p>
+              <div class="sm:hidden text-[11.5px] font-bold text-brand-red mt-1">{car.dpStart}</div>
 
-              <div class="mt-4 pt-4 border-t border-concrete/80 grid grid-cols-2 gap-x-4 gap-y-2 text-[12px]">
+              <div class="hidden sm:grid mt-4 pt-4 border-t border-concrete/80 grid-cols-2 gap-x-4 gap-y-2 text-[12px]">
                 <div>
                   <div class="text-[#64748B]">Mesin</div>
                   <div class="font-bold text-anthracite truncate">{car.keySpecs.engine}</div>
@@ -101,13 +105,13 @@ const segments = [
               </div>
             </div>
 
-            <div class="px-6 py-4 bg-[#FAFAFB] border-t border-concrete flex items-center gap-2.5">
+            <div class="px-3 py-2.5 sm:px-6 sm:py-4 bg-[#FAFAFB] border-t border-concrete flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5 sm:gap-2.5">
               <a
                 href={`/model/${car.slug}/`}
-                class="flex-1 inline-flex items-center justify-center gap-1 bg-white border border-concrete hover:border-anthracite text-anthracite text-[12.5px] font-bold py-2.5 px-4 rounded-full transition-colors"
+                class="flex-1 inline-flex items-center justify-center gap-1 bg-white border border-concrete hover:border-anthracite text-anthracite text-[11px] sm:text-[12.5px] font-bold py-2 sm:py-2.5 px-3 sm:px-4 rounded-full transition-colors"
               >
                 <span>Lihat Detail</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                 </svg>
               </a>
@@ -115,7 +119,7 @@ const segments = [
                 href={getWhatsAppLink(`Halo Pak ${salesData.name}, saya tertarik dengan ${car.name}. Bisa info harga OTR dan kreditnya?`)}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="flex-1 text-center bg-brand-red hover:bg-anthracite text-white text-[12.5px] font-bold py-2.5 px-4 rounded-full transition-colors"
+                class="flex-1 text-center bg-brand-red hover:bg-anthracite text-white text-[11px] sm:text-[12.5px] font-bold py-2 sm:py-2.5 px-3 sm:px-4 rounded-full transition-colors"
               >
                 Tanya WA
               </a>

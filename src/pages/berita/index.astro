@@ -1,9 +1,18 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
-import { newsList } from '../../data/news';
 import { salesData, getWhatsAppLink } from '../../data/sales';
+import {
+  formatPostDate,
+  getCloudflareEnv,
+  getPublishedPosts,
+} from '../../lib/d1-posts';
 
-const categories = ['Semua', ...new Set(newsList.map((item) => item.category))];
+export const prerender = false;
+
+const env = await getCloudflareEnv();
+const posts = await getPublishedPosts(env.DB);
+const categories = ['Semua', ...new Set(posts.map((item) => item.category))];
 ---
 
 <Layout
@@ -38,57 +47,65 @@ const categories = ['Semua', ...new Set(newsList.map((item) => item.category))];
                   : 'bg-white text-[#475569] border-concrete hover:border-anthracite hover:text-anthracite'
               }`}
             >
-              {cat === 'Semua' ? `Semua (${newsList.length})` : cat}
+              {cat === 'Semua' ? `Semua (${posts.length})` : cat}
             </button>
           ))}
         </div>
       </div>
 
       <!-- Articles Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="berita-grid">
-        {newsList.map((item) => (
-          <a
-            href={`/berita/${item.slug}/`}
-            data-news-cat={item.category}
-            class="berita-card group bg-white border border-concrete hover:border-anthracite/35 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-200 hover:shadow-lg"
-          >
-            <div>
-              <div class="relative h-48 bg-[#F8FAFC] border-b border-concrete overflow-hidden">
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  loading="lazy"
-                />
-                <span class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-xs text-brand-red text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full border border-concrete">
-                  {item.category}
-                </span>
-              </div>
-
-              <div class="p-5 sm:p-6 space-y-2.5">
-                <div class="flex items-center gap-2 text-[11px] font-semibold text-[#64748B]">
-                  <span>{item.date}</span>
-                  <span>&bull;</span>
-                  <span>{item.readTime}</span>
+      {posts.length === 0 ? (
+        <div class="bg-white border border-concrete rounded-2xl p-10 text-center text-[14px] text-[#64748B]">
+          Belum ada artikel yang dipublikasikan.
+        </div>
+      ) : (
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="berita-grid">
+          {posts.map((item, idx) => (
+            <a
+              href={`/berita/${item.slug}/`}
+              data-news-cat={item.category}
+              class="berita-card group bg-white border border-concrete hover:border-anthracite/35 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-200 hover:shadow-lg"
+            >
+              <div>
+                <div class="relative h-48 bg-[#F8FAFC] border-b border-concrete overflow-hidden">
+                  <Image
+                    src={item.image}
+                    alt={item.title}
+                    width={1400}
+                    height={989}
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    loading={idx < 3 ? 'eager' : 'lazy'}
+                  />
+                  <span class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-xs text-brand-red text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full border border-concrete">
+                    {item.category}
+                  </span>
                 </div>
-                <h2 class="font-display text-[18px] font-black text-anthracite group-hover:text-brand-red leading-snug transition-colors">
-                  {item.title}
-                </h2>
-                <p class="text-[13px] text-[#64748B] leading-relaxed">
-                  {item.excerpt}
-                </p>
-              </div>
-            </div>
 
-            <div class="px-5 sm:px-6 py-4 bg-[#FAFAFB] border-t border-concrete inline-flex items-center justify-between text-[12.5px] font-bold text-anthracite group-hover:text-brand-red transition-colors">
-              <span>Baca Selengkapnya</span>
-              <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
-            </div>
-          </a>
-        ))}
-      </div>
+                <div class="p-5 sm:p-6 space-y-2.5">
+                  <div class="flex items-center gap-2 text-[11px] font-semibold text-[#64748B]">
+                    <span>{formatPostDate(item.created_at)}</span>
+                    <span>&bull;</span>
+                    <span>{item.read_time}</span>
+                  </div>
+                  <h2 class="font-display text-[18px] font-black text-anthracite group-hover:text-brand-red leading-snug transition-colors">
+                    {item.title}
+                  </h2>
+                  <p class="text-[13px] text-[#64748B] leading-relaxed">
+                    {item.excerpt}
+                  </p>
+                </div>
+              </div>
+
+              <div class="px-5 sm:px-6 py-4 bg-[#FAFAFB] border-t border-concrete inline-flex items-center justify-between text-[12.5px] font-bold text-anthracite group-hover:text-brand-red transition-colors">
+                <span>Baca Selengkapnya</span>
+                <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+            </a>
+          ))}
+        </div>
+      )}
     </div>
   </section>
 

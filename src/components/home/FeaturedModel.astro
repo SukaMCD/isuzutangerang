@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { carsData } from '../../data/cars';
 import { salesData, getWhatsAppLink } from '../../data/sales';
 
@@ -13,7 +14,7 @@ const waFeatured = getWhatsAppLink(`Halo Pak ${salesData.name}, saya tertarik de
         <span class="absolute top-5 left-5 bg-brand-red text-white text-[10px] font-black uppercase tracking-[0.15em] px-3 py-1">
           Unit Unggulan Niaga
         </span>
-        <img src={featured.image} alt={featured.name} class="w-full max-w-md h-64 sm:h-72 object-contain" loading="lazy" />
+        <Image src={featured.image} alt={featured.name} width={1400} height={989} class="w-full max-w-md h-64 sm:h-72 object-contain" loading="lazy" />
       </div>
 
       <div class="p-6 sm:p-10 lg:p-12 flex flex-col justify-between space-y-6">

@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { salesData, getWhatsAppLink } from '../data/sales';
 import { carsData } from '../data/cars';
 
@@ -16,15 +17,15 @@ const navLinks = [
 ---
 
 <footer id="kontak" class="bg-[#0D0D0D] text-[#CBD5E1] border-t border-white/10">
-  <div class="max-w-360 mx-auto px-4 sm:px-6 py-12 sm:py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.35fr_0.85fr_1fr_1.35fr] gap-10">
+  <div class="max-w-360 mx-auto px-4 sm:px-6 py-10 sm:py-14 grid grid-cols-2 lg:grid-cols-[1.35fr_0.85fr_1fr_1.35fr] gap-x-4 gap-y-8 sm:gap-10">
     <!-- Kolom 1: Brand & Kontak WA -->
-    <div class="sm:col-span-2 lg:col-span-1 space-y-4">
+    <div class="col-span-2 lg:col-span-1 space-y-4">
       <div class="flex items-center gap-3.5">
-        <img
+        <Image
           src="/images/logo/isuzu-logo-footer.webp"
           alt="ISUZU"
-          width="592"
-          height="98"
+          width={592}
+          height={98}
           class="h-6 w-auto object-contain shrink-0"
         />
         <div class="border-l border-white/15 pl-3.5">
@@ -66,11 +67,11 @@ const navLinks = [
 
     <!-- Kolom 2: Halaman -->
     <div>
-      <div class="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-red mb-4">Halaman</div>
-      <ul class="divide-y divide-white/10 text-[13px]">
+      <div class="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-red mb-3 sm:mb-4">Halaman</div>
+      <ul class="divide-y divide-white/10 text-[12px] sm:text-[13px]">
         {navLinks.map((item) => (
           <li>
-            <a href={item.href} class="block py-2.5 text-[#CBD5E1] hover:text-white transition-colors">
+            <a href={item.href} class="block py-2 sm:py-2.5 text-[#CBD5E1] hover:text-white transition-colors">
               {item.name}
             </a>
           </li>
@@ -80,26 +81,26 @@ const navLinks = [
 
     <!-- Kolom 3: Lineup -->
     <div>
-      <div class="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-red mb-4">Lineup</div>
-      <ul class="divide-y divide-white/10 text-[13px]">
+      <div class="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-red mb-3 sm:mb-4">Lineup</div>
+      <ul class="divide-y divide-white/10 text-[12px] sm:text-[13px]">
         {carsData.map((car) => (
           <li>
-            <a href={`/model/${car.slug}/`} class="block py-2.5 text-[#CBD5E1] hover:text-white transition-colors">
+            <a href={`/model/${car.slug}/`} class="block py-2 sm:py-2.5 text-[#CBD5E1] hover:text-white transition-colors">
               {car.name}
             </a>
           </li>
         ))}
         <li>
-          <a href="/model/" class="flex items-center justify-between py-2.5 font-semibold text-white hover:text-brand-red transition-colors">
+          <a href="/model/" class="flex items-center justify-between py-2 sm:py-2.5 font-semibold text-white hover:text-brand-red transition-colors">
             <span>Lihat Semua Unit</span>
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
           </a>
         </li>
       </ul>
     </div>
 
     <!-- Kolom 4: Lokasi Dealer & Kontak -->
-    <div class="sm:col-span-2 lg:col-span-1 space-y-6">
+    <div class="col-span-2 lg:col-span-1 space-y-6">
       <div class="space-y-2">
         <div class="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-red mb-3">Lokasi Dealer</div>
         <div class="text-[13.5px] font-bold text-white">{salesData.dealerGroup} ({salesData.dealer})</div>
@@ -136,16 +137,16 @@ const navLinks = [
   </div>
 
   <div class="bg-[#080808] border-t border-white/10">
-    <div class="max-w-360 mx-auto px-4 sm:px-6 py-7 space-y-5">
-      <p class="text-[12px] leading-relaxed text-[#94A3B8]">
+    <div class="max-w-360 mx-auto px-4 sm:px-6 pt-7 pb-20 sm:pb-7 space-y-5">
+      <p class="text-[11.5px] sm:text-[12px] leading-relaxed text-[#94A3B8]">
         <strong class="text-[#E2E8F0]">Disclaimer Hukum Sales Independen:</strong> Website ini dikelola secara independen oleh <strong class="text-[#E2E8F0]">{salesData.name}</strong> ({salesData.role}) pada dealer resmi <strong class="text-[#E2E8F0]">{salesData.dealerGroup} ({salesData.dealer})</strong>. Website ini bukan website korporat resmi PT Isuzu Astra Motor Indonesia (PT IAMI). Segala transaksi pembayaran pemesanan kendaraan (Booking Fee, DP, Pelunasan) hanya sah apabila ditransfer langsung ke rekening resmi perusahaan <strong class="text-[#E2E8F0]">{salesData.bankAccountHolder} ({salesData.bankName} {salesData.bankBranch} No. Rek: {salesData.bankAccountNumber})</strong>.
       </p>
 
-      <div class="pt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[12px] text-[#94A3B8]">
+      <div class="pt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left text-[11.5px] sm:text-[12px] text-[#94A3B8]">
         <div>
           &copy; {currentYear} Isuzu Tangerang - {salesData.name} ({salesData.dealerGroup}). All rights reserved.
-          <span class="mx-1.5 text-[#475569]">&middot;</span>
-          Developed by <a href="https://sukamcd.tech" target="_blank" rel="noopener noreferrer" class="text-[#CBD5E1] hover:text-white underline underline-offset-4 transition-colors">sukamcd.tech</a>
+          {/* <span class="mx-1.5 text-[#475569]">&middot;</span>
+          Developed by <a href="https://sukamcd.tech" target="_blank" rel="noopener noreferrer" class="text-[#CBD5E1] hover:text-white underline underline-offset-4 transition-colors">sukamcd.tech</a> */}
         </div>
         <div class="flex items-center gap-2.5">
           <a href="/disclaimer/" class="hover:text-white transition-colors">Disclaimer Sales</a>

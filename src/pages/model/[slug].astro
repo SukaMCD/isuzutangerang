@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import { carsData, type CarModel } from '../../data/cars';
 import { salesData, getWhatsAppLink } from '../../data/sales';
@@ -40,10 +41,13 @@ const otherCars = carsData.filter((c) => c.slug !== car.slug);
         <!-- Left: Visual Stage + Quick Spec Pills -->
         <div class="lg:col-span-6 space-y-4">
           <div class="border border-concrete rounded-2xl bg-white p-6 sm:p-8 flex items-center justify-center min-h-72 sm:min-h-88">
-            <img
+            <Image
               src={car.gridImage ?? car.image}
               alt={car.name}
+              width={531}
+              height={301}
               class="w-full max-w-md max-h-72 object-contain"
+              loading="eager"
             />
           </div>
 
@@ -223,18 +227,20 @@ const otherCars = carsData.filter((c) => c.slug !== car.slug);
         </a>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 overflow-x-auto sm:overflow-visible snap-x snap-mandatory pb-2 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0 no-scrollbar">
         {otherCars.map((other) => (
           <a
             href={`/model/${other.slug}/`}
-            class="group bg-white border border-concrete hover:border-anthracite/35 rounded-2xl p-4 flex flex-col justify-between gap-3 transition-all hover:shadow-md"
+            class="group w-[72vw] max-w-[260px] sm:w-auto sm:max-w-none shrink-0 snap-center bg-white border border-concrete hover:border-anthracite/35 rounded-2xl p-4 flex flex-col justify-between gap-3 transition-all hover:shadow-md"
           >
             <div>
               <div class="text-[10px] font-bold uppercase tracking-wider text-[#64748B]">{other.category}</div>
               <div class="h-28 flex items-center justify-center my-2">
-                <img
+                <Image
                   src={other.gridImage ?? other.image}
                   alt={other.name}
+                  width={531}
+                  height={301}
                   class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300"
                   loading="lazy"
                 />

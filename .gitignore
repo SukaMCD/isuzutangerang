@@ -4,6 +4,8 @@ node_modules/
 npm-debug.log*
 .env
 .env.production
+.dev.vars
+.wrangler/
 .DS_Store
 temp/
 scratch/

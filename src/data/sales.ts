@@ -28,7 +28,7 @@ export interface SalesContact {
 export const salesData: SalesContact = {
   name: "Adi Pratama",
   nickname: "Adi",
-  role: "Sales Consultant (Isuzu Truck)",
+  role: "Sales Consultant",
   dealer: "PT. Karabha Perkasa",
   dealerGroup: "TMS Isuzu Bitung",
   address: "Jl. Raya Serang Km 11,5, Kel. Bitung Jaya, Kec. Cikupa, Kab. Tangerang, Prov. Banten",

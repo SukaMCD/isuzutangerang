@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { salesData, getWhatsAppLink } from '../data/sales';
 import { carsData } from '../data/cars';
 
@@ -23,11 +24,11 @@ const defaultPreviewCar = carsData[0];
 <header id="site-header" class="sticky top-0 z-50 bg-white border-b border-concrete">
   <nav class="relative max-w-360 mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-6">
     <a href="/" aria-label="Isuzu Tangerang - Beranda" class="flex items-center shrink-0">
-      <img
+      <Image
         src="/images/logo/isuzu-logo-nav.webp"
         alt="ISUZU"
-        width="320"
-        height="112"
+        width={320}
+        height={112}
         loading="eager"
         decoding="sync"
         fetchpriority="high"
@@ -60,7 +61,7 @@ const defaultPreviewCar = carsData[0];
                   <!-- Fallback graphic saat hover Minta Penawaran (tanpa foto) -->
                   <div class="absolute inset-0 p-6 flex flex-col justify-between bg-[radial-gradient(circle_at_top_right,rgba(204,0,0,0.22),transparent_58%)] pointer-events-none">
                     <div class="flex items-center justify-between">
-                      <img src="/images/logo/isuzu-logo-footer.webp" alt="ISUZU" class="h-5 w-auto object-contain opacity-95" />
+                      <Image src="/images/logo/isuzu-logo-footer.webp" alt="ISUZU" width={592} height={98} loading="eager" class="h-5 w-auto object-contain opacity-95" />
                       <span class="w-9 h-9 rounded-full bg-brand-red/20 border border-brand-red/40 text-brand-red flex items-center justify-center">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                           <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -85,10 +86,13 @@ const defaultPreviewCar = carsData[0];
 
                     <div class="h-18"></div>
                   </div>
-                  <img
+                  <Image
                     id="mega-preview-img"
                     src={defaultPreviewCar.image}
                     alt={defaultPreviewCar.name}
+                    width={1400}
+                    height={989}
+                    loading="eager"
                     class="absolute inset-0 w-full h-full object-cover object-center transition-all duration-300"
                   />
                   <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent pointer-events-none"></div>
@@ -119,11 +123,13 @@ const defaultPreviewCar = carsData[0];
                       }`}
                     >
                       <div class="h-20 w-full flex items-center justify-center overflow-hidden">
-                        <img
+                        <Image
                           src={car.gridImage ?? car.image}
                           alt={car.name}
+                          width={531}
+                          height={301}
                           class="max-h-full max-w-full object-contain"
-                          loading="lazy"
+                          loading="eager"
                         />
                       </div>
                       <span class="text-[12px] font-semibold mt-2 leading-snug">{car.name}</span>
@@ -183,46 +189,91 @@ const defaultPreviewCar = carsData[0];
       <button
         id="mobile-menu-btn"
         type="button"
-        class="lg:hidden p-2 rounded border border-concrete text-anthracite hover:border-anthracite cursor-pointer"
+        class="lg:hidden p-2.5 text-anthracite hover:text-brand-red transition-colors focus:outline-none cursor-pointer"
         aria-label="Toggle Menu"
+        aria-expanded="false"
       >
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
+        <span class="block relative w-5.5 h-4.5">
+          <span class="hamburger-line line-1 absolute left-0 top-0 w-5.5 h-0.5 bg-current rounded-full"></span>
+          <span class="hamburger-line line-2 absolute left-0 top-2 w-5.5 h-0.5 bg-current rounded-full"></span>
+          <span class="hamburger-line line-3 absolute left-0 bottom-0 w-5.5 h-0.5 bg-current rounded-full"></span>
+        </span>
       </button>
     </div>
   </nav>
 
-  <div id="mobile-menu" class="hidden lg:hidden border-t border-concrete bg-white px-4 py-4 space-y-1">
-    {navLinks.map((link) => {
-      const isActive = currentPath.startsWith(link.href);
-      return (
-        <a
-          href={link.href}
-          class={`block px-3 py-2.5 rounded text-[14px] font-semibold ${
-            isActive ? 'text-brand-red bg-off-white' : 'text-anthracite hover:bg-off-white'
-          }`}
-        >
-          {link.label}
-        </a>
-      );
-    })}
-    <a
-      href={waUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="block text-center bg-brand-red text-white text-[13.5px] font-bold py-3 rounded mt-2"
-    >
-      Chat WhatsApp: {salesData.whatsappDisplay}
-    </a>
+  <div id="mobile-menu" class="mobile-menu-wrapper lg:hidden bg-white shadow-xl">
+    <div class="mobile-menu-inner">
+      <div class="mobile-menu-content px-5 py-3 space-y-1">
+        {navLinks.map((link) => {
+          const isActive = currentPath.startsWith(link.href);
+          return (
+            <a
+              href={link.href}
+              class={`mobile-nav-link flex items-center justify-between py-3.5 border-b border-[#F0F0F0] text-[14px] font-semibold transition-colors ${
+                isActive ? 'text-brand-red' : 'text-anthracite hover:text-brand-red'
+              }`}
+            >
+              <span>{link.label}</span>
+              <svg class="w-4 h-4 text-[#94A3B8]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </a>
+          );
+        })}
+        <div class="pt-3 pb-2">
+          <a
+            href={waUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mobile-nav-link flex items-center justify-center gap-2.5 w-full bg-brand-red hover:bg-anthracite text-white text-[13.5px] font-bold py-3.5 px-4 rounded-full transition-colors"
+          >
+            <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+            </svg>
+            <span>Chat WhatsApp: {salesData.whatsappDisplay}</span>
+          </a>
+        </div>
+      </div>
+    </div>
   </div>
 </header>
 
 <script>
   const menuBtn = document.getElementById('mobile-menu-btn');
   const mobileMenu = document.getElementById('mobile-menu');
-  menuBtn?.addEventListener('click', () => {
-    mobileMenu?.classList.toggle('hidden');
+
+  function closeMobileMenu() {
+    mobileMenu?.classList.remove('is-open');
+    menuBtn?.classList.remove('is-active');
+    menuBtn?.setAttribute('aria-expanded', 'false');
+  }
+
+  function toggleMobileMenu() {
+    const isOpen = mobileMenu?.classList.toggle('is-open');
+    menuBtn?.classList.toggle('is-active', !!isOpen);
+    menuBtn?.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  }
+
+  menuBtn?.addEventListener('click', toggleMobileMenu);
+
+  document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+    link.addEventListener('click', closeMobileMenu);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (mobileMenu?.classList.contains('is-open')) {
+      const target = e.target as HTMLElement;
+      if (!mobileMenu.contains(target) && !menuBtn?.contains(target)) {
+        closeMobileMenu();
+      }
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobileMenu?.classList.contains('is-open')) {
+      closeMobileMenu();
+    }
   });
 
   const megaItems = document.querySelectorAll<HTMLElement>('.mega-unit-item');
@@ -272,3 +323,62 @@ const defaultPreviewCar = carsData[0];
     updateMegaPreview(megaReqItem, true);
   });
 </script>
+
+<style>
+  .hamburger-line {
+    transform-origin: center;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
+  }
+
+  #mobile-menu-btn.is-active .line-1 {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  #mobile-menu-btn.is-active .line-2 {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+
+  #mobile-menu-btn.is-active .line-3 {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  .mobile-menu-wrapper {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease, border-color 0.25s ease;
+    opacity: 0;
+    pointer-events: none;
+    border-top: 1px solid transparent;
+  }
+
+  .mobile-menu-wrapper.is-open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    pointer-events: auto;
+    border-top-color: #E3E5E6;
+  }
+
+  .mobile-menu-inner {
+    overflow: hidden;
+  }
+
+  .mobile-menu-content {
+    max-height: calc(100vh - 65px);
+    overflow-y: auto;
+    transform: translateY(-16px);
+    opacity: 0.5;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+  }
+
+  .mobile-menu-wrapper.is-open .mobile-menu-content {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  @media (min-width: 1024px) {
+    .mobile-menu-wrapper {
+      display: none !important;
+    }
+  }
+</style>

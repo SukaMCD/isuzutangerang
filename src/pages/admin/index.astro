@@ -1,0 +1,459 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import { isAdminAuthenticated } from '../../lib/admin-auth';
+import {
+  formatPostDate,
+  getAllPostsAdmin,
+  getCloudflareEnv,
+  type PostRecord,
+} from '../../lib/d1-posts';
+
+export const prerender = false;
+
+const env = await getCloudflareEnv();
+const isAuthed = await isAdminAuthenticated(Astro.request, env);
+const posts: PostRecord[] = isAuthed && env.DB ? await getAllPostsAdmin(env.DB) : [];
+
+const imagePresets = [
+  { label: 'Isuzu Elf NMR', value: '/images/cars/elf-nmr.webp' },
+  { label: 'Isuzu Elf NLR', value: '/images/cars/elf-nlr.webp' },
+  { label: 'Isuzu Traga', value: '/images/cars/traga.webp' },
+  { label: 'Isuzu Giga FVR', value: '/images/cars/giga-fvr.webp' },
+  { label: 'Isuzu Giga FVM', value: '/images/cars/giga-fvm.webp' },
+  { label: 'Isuzu Giga Tractor Head', value: '/images/cars/giga-tractor-head.webp' },
+  { label: 'Isuzu Elf Bus & Microbus', value: '/images/cars/elf-bus.webp' },
+];
+---
+
+<Layout
+  title="Kelola Berita | Isuzu Tangerang"
+  description="Panel pengelolaan artikel berita Isuzu Tangerang."
+  currentPath="/admin/"
+  hideNav={true}
+  hideFooter={true}
+  hideFloatingWa={true}
+>
+  <main class="min-h-screen bg-[#F5F6F8] py-10 px-4 sm:px-6">
+    {!isAuthed ? (
+      <div class="max-w-sm mx-auto mt-16 bg-white border border-concrete rounded-2xl p-7 shadow-sm space-y-5">
+        <div class="space-y-1">
+          <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-red">Isuzu Tangerang</div>
+          <h1 class="font-display text-2xl font-black text-anthracite">Masuk Kelola Berita</h1>
+          <p class="text-[12.5px] text-[#64748B]">Masukkan password untuk mengelola artikel berita.</p>
+        </div>
+
+        <form id="login-form" class="space-y-4">
+          <div>
+            <label for="admin-password" class="block text-[12px] font-bold text-anthracite mb-1.5">Password</label>
+            <input
+              id="admin-password"
+              type="password"
+              required
+              autocomplete="current-password"
+              class="w-full px-3.5 py-2.5 text-[13.5px] border border-concrete rounded-xl focus:outline-none focus:border-anthracite bg-white"
+              placeholder="••••••••"
+            />
+          </div>
+          <div id="login-error" class="hidden text-[12px] font-semibold text-brand-red"></div>
+          <button
+            type="submit"
+            class="w-full bg-brand-red hover:bg-anthracite text-white text-[13.5px] font-bold py-3 rounded-full transition-colors cursor-pointer"
+          >
+            Masuk
+          </button>
+        </form>
+      </div>
+    ) : (
+      <div class="max-w-6xl mx-auto space-y-6">
+        <!-- Top Bar -->
+        <header class="bg-white border border-concrete rounded-2xl px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="text-[10.5px] font-bold uppercase tracking-[0.16em] text-brand-red">Panel Berita &middot; TMS Isuzu Bitung</div>
+            <h1 class="font-display text-xl sm:text-2xl font-black text-anthracite">Kelola Berita &amp; Tips</h1>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button
+              id="btn-new-post"
+              type="button"
+              class="bg-brand-red hover:bg-anthracite text-white text-[12.5px] font-bold px-4 py-2 rounded-full transition-colors cursor-pointer"
+            >
+              + Artikel Baru
+            </button>
+            <a
+              href="/berita/"
+              target="_blank"
+              class="bg-off-white hover:bg-concrete/50 text-anthracite border border-concrete text-[12.5px] font-bold px-4 py-2 rounded-full transition-colors"
+            >
+              Lihat Berita
+            </a>
+            <button
+              id="btn-logout"
+              type="button"
+              class="text-[#64748B] hover:text-brand-red text-[12.5px] font-bold px-3 py-2 cursor-pointer"
+            >
+              Keluar
+            </button>
+          </div>
+        </header>
+
+        <!-- Editor Form -->
+        <section id="editor-panel" class="hidden bg-white border border-concrete rounded-2xl p-6 space-y-5">
+          <div class="flex items-center justify-between border-b border-concrete pb-3">
+            <h2 id="editor-heading" class="font-display text-lg font-black text-anthracite">Tambah Artikel Baru</h2>
+            <button id="btn-cancel-edit" type="button" class="text-[12px] font-bold text-[#64748B] hover:text-anthracite cursor-pointer">
+              Tutup
+            </button>
+          </div>
+
+          <form id="post-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <input type="hidden" id="post-id" value="" />
+
+            <div class="md:col-span-2">
+              <label for="post-title" class="block text-[12px] font-bold text-anthracite mb-1">Judul Artikel</label>
+              <input id="post-title" type="text" required class="w-full px-3.5 py-2.5 text-[13.5px] border border-concrete rounded-xl focus:outline-none focus:border-anthracite" />
+            </div>
+
+            <div>
+              <label for="post-slug" class="block text-[12px] font-bold text-anthracite mb-1">Alamat Link Artikel (opsional, otomatis jika kosong)</label>
+              <input id="post-slug" type="text" placeholder="contoh: tips-merawat-isuzu-traga" class="w-full px-3.5 py-2.5 text-[13.5px] border border-concrete rounded-xl focus:outline-none focus:border-anthracite font-mono" />
+            </div>
+
+            <div>
+              <label for="post-category" class="block text-[12px] font-bold text-anthracite mb-1">Kategori</label>
+              <select id="post-category" class="w-full px-3.5 py-2.5 text-[13.5px] border border-concrete rounded-xl focus:outline-none focus:border-anthracite bg-white">
+                <option value="Panduan Niaga">Panduan Niaga</option>
+                <option value="Teknologi & Perawatan">Teknologi &amp; Perawatan</option>
+                <option value="Pembiayaan">Pembiayaan</option>
+                <option value="Promo & Info">Promo &amp; Info</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="post-image-preset" class="block text-[12px] font-bold text-anthracite mb-1">Pilih Gambar Unit</label>
+              <select id="post-image-preset" class="w-full px-3.5 py-2.5 text-[13.5px] border border-concrete rounded-xl focus:outline-none focus:border-anthracite bg-white">
+                {imagePresets.map((img) => (
+                  <option value={img.value}>{img.label}</option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label for="post-image" class="block text-[12px] font-bold text-anthracite mb-1">Link Gambar</label>
+              <input id="post-image" type="text" value="/images/cars/elf-nmr.webp" class="w-full px-3.5 py-2.5 text-[13.5px] border border-concrete rounded-xl focus:outline-none focus:border-anthracite font-mono" />
+            </div>
+
+            <div class="md:col-span-2 flex flex-col sm:flex-row sm:items-center gap-4 p-4 bg-off-white border border-concrete rounded-xl">
+              <Image
+                id="post-image-preview"
+                src="/images/cars/elf-nmr.webp"
+                alt="Preview gambar artikel"
+                width={1400}
+                height={989}
+                loading="eager"
+                class="w-28 h-20 object-cover rounded-lg border border-concrete bg-white shrink-0"
+              />
+              <div class="flex-1 space-y-1.5">
+                <div class="text-[12px] font-bold text-anthracite">Atau Upload Gambar Baru (JPG / PNG / WebP)</div>
+                <div class="flex flex-wrap items-center gap-3">
+                  <label class="inline-flex items-center gap-2 bg-white hover:bg-anthracite hover:text-white text-anthracite border border-concrete text-[12px] font-bold px-4 py-2 rounded-full transition-colors cursor-pointer">
+                    <span>Pilih File Gambar</span>
+                    <input id="post-image-file" type="file" accept="image/*" class="hidden" />
+                  </label>
+                  <span id="upload-status" class="text-[12px] text-[#64748B]">Ukuran gambar akan disesuaikan otomatis saat diunggah.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="md:col-span-2">
+              <label for="post-excerpt" class="block text-[12px] font-bold text-anthracite mb-1">Ringkasan Singkat</label>
+              <textarea id="post-excerpt" rows="2" required class="w-full px-3.5 py-2.5 text-[13.5px] border border-concrete rounded-xl focus:outline-none focus:border-anthracite"></textarea>
+            </div>
+
+            <div class="md:col-span-2">
+              <label for="post-content" class="block text-[12px] font-bold text-anthracite mb-1">Isi Artikel (pisahkan paragraf dengan Enter 2x)</label>
+              <textarea id="post-content" rows="7" required class="w-full px-3.5 py-2.5 text-[13.5px] border border-concrete rounded-xl focus:outline-none focus:border-anthracite"></textarea>
+            </div>
+
+            <div class="md:col-span-2 flex flex-wrap items-center justify-between gap-4 pt-2">
+              <label class="inline-flex items-center gap-2 text-[13px] font-bold text-anthracite cursor-pointer">
+                <input id="post-published" type="checkbox" checked class="w-4 h-4 accent-brand-red" />
+                <span>Langsung Tayang (Published)</span>
+              </label>
+
+              <div class="flex items-center gap-3">
+                <span id="form-status" class="text-[12px] font-semibold text-brand-red"></span>
+                <button
+                  type="submit"
+                  class="bg-brand-red hover:bg-anthracite text-white text-[13px] font-bold px-6 py-2.5 rounded-full transition-colors cursor-pointer"
+                >
+                  Simpan Artikel
+                </button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- Posts Table -->
+        <section class="bg-white border border-concrete rounded-2xl overflow-hidden">
+          <div class="px-6 py-4 border-b border-concrete flex items-center justify-between">
+            <span class="text-[13px] font-bold text-anthracite">Daftar Artikel ({posts.length})</span>
+          </div>
+          <div class="divide-y divide-concrete" id="admin-posts-list">
+            {posts.map((p) => (
+              <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#FAFAFB]">
+                <div class="space-y-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class={`text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full ${p.published ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-700 border border-amber-200'}`}>
+                      {p.published ? 'Tayang' : 'Draft'}
+                    </span>
+                    <span class="text-[11px] font-bold text-brand-red">{p.category}</span>
+                    <span class="text-[11px] text-[#64748B]">&middot; {formatPostDate(p.created_at)}</span>
+                  </div>
+                  <div class="font-display font-black text-[15px] text-anthracite truncate">{p.title}</div>
+                  <div class="text-[11.5px] font-mono text-[#64748B] truncate">/berita/{p.slug}/</div>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    data-edit-post={JSON.stringify(p)}
+                    class="btn-edit-post px-3.5 py-1.5 rounded-full border border-concrete hover:border-anthracite text-[12px] font-bold text-anthracite cursor-pointer"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    data-delete-id={p.id}
+                    data-delete-title={p.title}
+                    class="btn-delete-post px-3.5 py-1.5 rounded-full border border-red-200 hover:bg-brand-red hover:text-white text-[12px] font-bold text-brand-red transition-colors cursor-pointer"
+                  >
+                    Hapus
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+    )}
+  </main>
+</Layout>
+
+<script>
+  const loginForm = document.getElementById('login-form') as HTMLFormElement | null;
+  const loginErr = document.getElementById('login-error');
+
+  loginForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const pwdInput = document.getElementById('admin-password') as HTMLInputElement;
+    if (loginErr) loginErr.classList.add('hidden');
+
+    const res = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: pwdInput.value }),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      if (loginErr) {
+        loginErr.textContent = data.error || 'Gagal masuk.';
+        loginErr.classList.remove('hidden');
+      }
+      return;
+    }
+    window.location.reload();
+  });
+
+  const btnLogout = document.getElementById('btn-logout');
+  btnLogout?.addEventListener('click', async () => {
+    await fetch('/api/auth/logout', { method: 'POST' });
+    window.location.reload();
+  });
+
+  const editorPanel = document.getElementById('editor-panel');
+  const editorHeading = document.getElementById('editor-heading');
+  const postForm = document.getElementById('post-form') as HTMLFormElement | null;
+  const postIdEl = document.getElementById('post-id') as HTMLInputElement | null;
+  const postTitleEl = document.getElementById('post-title') as HTMLInputElement | null;
+  const postSlugEl = document.getElementById('post-slug') as HTMLInputElement | null;
+  const postCatEl = document.getElementById('post-category') as HTMLSelectElement | null;
+  const postImgPresetEl = document.getElementById('post-image-preset') as HTMLSelectElement | null;
+  const postImgEl = document.getElementById('post-image') as HTMLInputElement | null;
+  const postImgPreviewEl = document.getElementById('post-image-preview') as HTMLImageElement | null;
+  const postImgFileEl = document.getElementById('post-image-file') as HTMLInputElement | null;
+  const uploadStatus = document.getElementById('upload-status');
+  const postExcerptEl = document.getElementById('post-excerpt') as HTMLTextAreaElement | null;
+  const postContentEl = document.getElementById('post-content') as HTMLTextAreaElement | null;
+  const postPublishedEl = document.getElementById('post-published') as HTMLInputElement | null;
+  const formStatus = document.getElementById('form-status');
+
+  function setImagePreview(src: string) {
+    if (postImgPreviewEl && src) {
+      postImgPreviewEl.src = src;
+    }
+  }
+
+  postImgPresetEl?.addEventListener('change', () => {
+    if (postImgEl && postImgPresetEl.value) {
+      postImgEl.value = postImgPresetEl.value;
+      setImagePreview(postImgPresetEl.value);
+    }
+  });
+
+  postImgEl?.addEventListener('input', () => {
+    if (postImgEl.value.trim()) setImagePreview(postImgEl.value.trim());
+  });
+
+  async function compressImageToWebP(file: File): Promise<Blob> {
+    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const image = new Image();
+      image.onload = () => {
+        URL.revokeObjectURL(url);
+        resolve(image);
+      };
+      image.onerror = () => {
+        URL.revokeObjectURL(url);
+        reject(new Error('Gagal membaca gambar.'));
+      };
+      image.src = url;
+    });
+
+    const maxWidth = 1200;
+    const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+    const width = Math.round(img.width * scale);
+    const height = Math.round(img.height * scale);
+
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('Canvas tidak didukung.');
+    ctx.drawImage(img, 0, 0, width, height);
+
+    const blob = await new Promise<Blob | null>((resolve) =>
+      canvas.toBlob(resolve, 'image/webp', 0.82)
+    );
+    if (!blob) throw new Error('Gagal mengompres gambar.');
+    return blob;
+  }
+
+  postImgFileEl?.addEventListener('change', async () => {
+    const file = postImgFileEl.files?.[0];
+    if (!file) return;
+    if (uploadStatus) uploadStatus.textContent = 'Mengompres & mengunggah...';
+
+    try {
+      const compressed = await compressImageToWebP(file);
+      const fd = new FormData();
+      const baseName = file.name.replace(/\.[^.]+$/, '') || 'artikel';
+      fd.append('file', new File([compressed], `${baseName}.webp`, { type: 'image/webp' }));
+
+      const res = await fetch('/api/media', { method: 'POST', body: fd });
+      const data = await res.json();
+      if (!res.ok) {
+        if (uploadStatus) uploadStatus.textContent = data.error || 'Upload gagal.';
+        return;
+      }
+
+      if (postImgEl) postImgEl.value = data.url;
+      setImagePreview(data.url);
+      if (uploadStatus) {
+        uploadStatus.textContent = `Berhasil diunggah (${Math.round(compressed.size / 1024)} KB).`;
+      }
+    } catch (err) {
+      if (uploadStatus) {
+        uploadStatus.textContent = err instanceof Error ? err.message : 'Upload gagal.';
+      }
+    } finally {
+      postImgFileEl.value = '';
+    }
+  });
+
+  document.getElementById('btn-new-post')?.addEventListener('click', () => {
+    if (!editorPanel || !postForm) return;
+    postForm.reset();
+    if (postIdEl) postIdEl.value = '';
+    if (postImgEl) postImgEl.value = '/images/cars/elf-nmr.webp';
+    setImagePreview('/images/cars/elf-nmr.webp');
+    if (uploadStatus) uploadStatus.textContent = 'Ukuran gambar akan disesuaikan otomatis saat diunggah.';
+    if (postPublishedEl) postPublishedEl.checked = true;
+    if (editorHeading) editorHeading.textContent = 'Tambah Artikel Baru';
+    if (formStatus) formStatus.textContent = '';
+    editorPanel.classList.remove('hidden');
+    editorPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  document.getElementById('btn-cancel-edit')?.addEventListener('click', () => {
+    editorPanel?.classList.add('hidden');
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.btn-edit-post').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const raw = btn.getAttribute('data-edit-post');
+      if (!raw || !editorPanel) return;
+      const p = JSON.parse(raw);
+      if (postIdEl) postIdEl.value = String(p.id);
+      if (postTitleEl) postTitleEl.value = p.title;
+      if (postSlugEl) postSlugEl.value = p.slug;
+      if (postCatEl) postCatEl.value = p.category;
+      if (postImgEl) postImgEl.value = p.image;
+      setImagePreview(p.image);
+      if (uploadStatus) uploadStatus.textContent = 'Ukuran gambar akan disesuaikan otomatis saat diunggah.';
+      if (postExcerptEl) postExcerptEl.value = p.excerpt;
+      if (postContentEl) postContentEl.value = p.content;
+      if (postPublishedEl) postPublishedEl.checked = Boolean(p.published);
+      if (editorHeading) editorHeading.textContent = `Edit Artikel: ${p.title}`;
+      if (formStatus) formStatus.textContent = '';
+      editorPanel.classList.remove('hidden');
+      editorPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  postForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (formStatus) formStatus.textContent = 'Menyimpan...';
+
+    const id = postIdEl?.value.trim();
+    const payload = {
+      title: postTitleEl?.value.trim() ?? '',
+      slug: postSlugEl?.value.trim() ?? '',
+      category: postCatEl?.value ?? 'Panduan Niaga',
+      image: postImgEl?.value.trim() ?? '/images/cars/elf-nmr.webp',
+      excerpt: postExcerptEl?.value.trim() ?? '',
+      content: postContentEl?.value.trim() ?? '',
+      published: postPublishedEl?.checked ? 1 : 0,
+    };
+
+    const url = id ? `/api/berita/${id}` : '/api/berita';
+    const method = id ? 'PUT' : 'POST';
+
+    const res = await fetch(url, {
+      method,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      if (formStatus) formStatus.textContent = data.error || 'Gagal menyimpan.';
+      return;
+    }
+    window.location.reload();
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.btn-delete-post').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const id = btn.getAttribute('data-delete-id');
+      const title = btn.getAttribute('data-delete-title');
+      if (!id || !confirm(`Hapus artikel "${title}"?`)) return;
+
+      const res = await fetch(`/api/berita/${id}`, { method: 'DELETE' });
+      if (res.ok) {
+        window.location.reload();
+      } else {
+        alert('Gagal menghapus artikel.');
+      }
+    });
+  });
+</script>

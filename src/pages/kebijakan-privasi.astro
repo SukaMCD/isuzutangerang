@@ -1,29 +1,162 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { salesData } from '../data/sales';
+import { salesData, getWhatsAppLink } from '../data/sales';
+
+const waUrl = getWhatsAppLink(`Halo Pak ${salesData.name}, saya ingin berkonsultasi mengenai perlindungan data pribadi dan privasi.`);
 ---
 
 <Layout
-  title="Kebijakan Privasi | Isuzu Tangerang"
-  description={`Kebijakan privasi penggunaan data konsultasi di website Isuzu Tangerang (${salesData.dealerGroup}).`}
+  title="Kebijakan Privasi (Privacy Policy) | Isuzu Tangerang - Adi Pratama"
+  description={`Kebijakan perlindungan data pribadi konsumen sesuai UU PDP No. 27 Tahun 2022 pada layanan pemesanan ${salesData.dealerGroup} (${salesData.dealer}).`}
   currentPath="/kebijakan-privasi/"
 >
-  <section class="bg-white py-12 sm:py-16">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 space-y-5">
-      <div class="border-b border-concrete pb-4">
-        <span class="text-[11px] font-bold uppercase tracking-wider text-brand-red">Legal</span>
-        <h1 class="font-display text-2xl sm:text-3xl font-black text-anthracite mt-1">Kebijakan Privasi</h1>
+  <section class="bg-off-white py-10 sm:py-14 border-b border-concrete text-anthracite">
+    <div class="max-w-360 mx-auto px-4 sm:px-6 space-y-8">
+      <!-- Header -->
+      <div class="space-y-2 border-b border-concrete pb-6">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-[12px] font-semibold text-[#64748B]">
+          <a href="/" class="hover:text-brand-red transition-colors">Beranda</a>
+          <span>/</span>
+          <span class="text-anthracite">Kebijakan Privasi</span>
+        </nav>
+        <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-red pt-1">
+          Privasi &amp; Perlindungan Data
+        </div>
+        <h1 class="font-display text-2xl sm:text-3xl font-black tracking-[-0.02em] text-anthracite">
+          Kebijakan Privasi
+        </h1>
+        <p class="text-[13.5px] text-[#64748B] max-w-3xl leading-relaxed">
+          Kami menghargai privasi dan kepercayaan Anda. Kebijakan ini menjelaskan bagaimana data pribadi Anda dikumpulkan, digunakan, dan dilindungi sesuai Undang-Undang Perlindungan Data Pribadi (UU PDP).
+        </p>
       </div>
-      <div class="space-y-4 text-[14px] text-[#334155] leading-relaxed">
-        <p>
-          Website Isuzu Tangerang yang dikelola oleh <strong>{salesData.name}</strong> ({salesData.dealerGroup} / {salesData.dealer}) menghargai privasi setiap pengunjung dan calon konsumen.
-        </p>
-        <p>
-          Informasi kontak atau dokumen yang Anda kirimkan melalui WhatsApp maupun email ({salesData.email}) hanya digunakan untuk keperluan konsultasi unit, pembuatan simulasi kredit, pemesanan karoseri, dan pengurusan administrasi pembelian kendaraan di {salesData.dealer}.
-        </p>
-        <p>
-          Kami tidak menjual, menyewakan, atau membagikan data pribadi maupun dokumen perusahaan Anda kepada pihak ketiga di luar kebutuhan proses pembiayaan leasing resmi dan administrasi dealer.
-        </p>
+
+      <!-- 2-Column Content -->
+      <div class="flex flex-col lg:flex-row gap-8 items-start">
+        <!-- Main Document -->
+        <div class="flex-1 w-full bg-white border border-concrete rounded-2xl p-6 sm:p-10 space-y-8 leading-relaxed text-[14.5px] text-[#475569]">
+          <div class="space-y-2.5">
+            <h2 class="font-display text-lg sm:text-xl font-black text-anthracite">
+              1. Komitmen Perlindungan Privasi
+            </h2>
+            <p>
+              Kebijakan Privasi ini berlaku untuk layanan informasi dan pemesanan unit niaga Isuzu yang dikelola oleh <strong class="text-anthracite">{salesData.name}</strong>, {salesData.role} pada dealer resmi <strong class="text-anthracite">{salesData.dealerGroup} ({salesData.dealer})</strong>.
+            </p>
+            <p>
+              Kami berkomitmen penuh melindungi hak privasi setiap pengunjung situs dan calon konsumen sesuai dengan ketentuan <strong class="text-anthracite">Undang-Undang Republik Indonesia Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP)</strong>.
+            </p>
+          </div>
+
+          <div class="space-y-2.5">
+            <h2 class="font-display text-lg sm:text-xl font-black text-anthracite">
+              2. Informasi yang Kami Kumpulkan
+            </h2>
+            <p>
+              Kami hanya mengumpulkan informasi yang Anda berikan secara sukarela saat menghubungi kami melalui WhatsApp, email, atau telepon:
+            </p>
+            <ul class="list-disc pl-5 space-y-2">
+              <li><strong class="text-anthracite">Data Identitas Kontak:</strong> Nama lengkap / nama perusahaan (PT/CV), nomor telepon / WhatsApp, alamat email, serta kota/wilayah domisili usaha.</li>
+              <li><strong class="text-anthracite">Preferensi Kendaraan &amp; Karoseri:</strong> Model unit Isuzu (Traga, Elf, Giga, atau Bus), tipe varian, kebutuhan karoseri (Box, Bak, Wingbox, Dump, Tangki), serta rencana waktu pengadaan.</li>
+              <li><strong class="text-anthracite">Kebutuhan Pembiayaan:</strong> Rencana pembelian (Tunai / Kredit), estimasi Uang Muka (DP), tenor cicilan, serta preferensi lembaga leasing.</li>
+              <li><strong class="text-anthracite">Dokumen Persyaratan Kredit (Saat Pengajuan SPK/Leasing):</strong> KTP, Kartu Keluarga, NPWP, NIB/Akta Perusahaan (untuk PT/CV), serta mutasi/rekening koran yang diserahkan secara sadar untuk keperluan verifikasi leasing resmi.</li>
+            </ul>
+          </div>
+
+          <div class="space-y-2.5">
+            <h2 class="font-display text-lg sm:text-xl font-black text-anthracite">
+              3. Tujuan Penggunaan Data Pribadi
+            </h2>
+            <p>
+              Data pribadi yang terkumpul semata-mata digunakan untuk kepentingan:
+            </p>
+            <ol class="list-decimal pl-5 space-y-2">
+              <li>Memberikan respons konsultasi teknis terkait unit niaga Isuzu dan spesifikasi karoseri yang sesuai muatan.</li>
+              <li>Menyusun simulasi kredit, hitungan DP, serta penawaran harga resmi dealer.</li>
+              <li>Memproses penerbitan Surat Pesanan Kendaraan (SPK) resmi di dealer {salesData.dealer}.</li>
+              <li>Meneruskan berkas pengajuan kredit kepada perusahaan pembiayaan / multifinance rekanan resmi yang terdaftar dan diawasi Otoritas Jasa Keuangan (OJK) atas persetujuan Anda.</li>
+              <li>Koordinasi pembuatan karoseri, pengurusan dokumen SRUT, faktur polisi, STNK, BPKB, hingga pengiriman unit ke alamat Anda.</li>
+            </ol>
+          </div>
+
+          <div class="space-y-2.5">
+            <h2 class="font-display text-lg sm:text-xl font-black text-anthracite">
+              4. Larangan Penjualan &amp; Penyebaran Data
+            </h2>
+            <p>
+              <strong class="text-anthracite">Kami TIDAK PERNAH menjual, menyewakan, atau memperjualbelikan data pribadi Anda</strong> kepada pihak ketiga mana pun untuk tujuan pemasaran di luar konteks pengadaan kendaraan Isuzu Anda.
+            </p>
+            <p>
+              Data Anda hanya diteruskan secara terbatas kepada pihak resmi yang berkepentingan langsung: (1) Dealer resmi {salesData.dealer}, (2) Perusahaan Pembiayaan terdaftar OJK yang Anda setujui, (3) Karoseri rekanan (jika memesan paket sasis + karoseri), serta (4) Instansi terkait untuk pengurusan legalitas kendaraan (SRUT/STNK/BPKB).
+            </p>
+          </div>
+
+          <div class="space-y-2.5">
+            <h2 class="font-display text-lg sm:text-xl font-black text-anthracite">
+              5. Hak Subjek Data Sesuai UU PDP
+            </h2>
+            <p>
+              Sesuai UU No. 27 Tahun 2022, Anda berhak untuk memperoleh informasi kejelasan identitas dan tujuan pemrosesan data, melengkapi atau memperbarui data pribadi, serta meminta penghentian pemrosesan atau penghapusan data Anda dari catatan konsultasi kami dengan menghubungi {salesData.name} melalui WhatsApp atau email resmi ({salesData.email}).
+            </p>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="w-full lg:w-80 shrink-0 space-y-5 lg:sticky lg:top-24">
+          <div class="bg-white border border-concrete rounded-2xl p-5">
+            <h3 class="text-[11px] font-black uppercase tracking-wider text-anthracite border-b border-concrete pb-3 mb-3">
+              Dokumen Informasi Legal
+            </h3>
+            <nav class="space-y-1.5 text-[12.5px] font-bold">
+              <a
+                href="/disclaimer/"
+                class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[#475569] hover:bg-off-white hover:text-anthracite transition-colors"
+              >
+                <span>Disclaimer Sales</span>
+                <svg class="w-3.5 h-3.5 text-[#94A3B8]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+              </a>
+              <a
+                href="/kebijakan-privasi/"
+                class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-brand-red text-white"
+              >
+                <span>Kebijakan Privasi</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+              </a>
+              <a
+                href="/syarat-ketentuan/"
+                class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[#475569] hover:bg-off-white hover:text-anthracite transition-colors"
+              >
+                <span>Syarat &amp; Ketentuan</span>
+                <svg class="w-3.5 h-3.5 text-[#94A3B8]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+              </a>
+            </nav>
+          </div>
+
+          <div class="bg-white border border-concrete rounded-2xl p-5 space-y-2.5">
+            <div class="text-[10.5px] font-black uppercase tracking-[0.16em] text-brand-red">Dasar Hukum</div>
+            <div class="font-display text-[15px] font-black text-anthracite leading-snug">
+              UU PDP No. 27 Tahun 2022
+            </div>
+            <p class="text-[12.5px] text-[#64748B] leading-relaxed">
+              Pengelolaan data calon pembeli dan pengajuan kredit mengikuti prinsip kerahasiaan data pribadi yang berlaku di Indonesia.
+            </p>
+          </div>
+
+          <div class="bg-white border border-concrete rounded-2xl p-5 text-center space-y-3">
+            <div class="text-[10.5px] font-black uppercase tracking-[0.16em] text-[#64748B]">Sales Consultant Resmi</div>
+            <div>
+              <div class="font-display text-[17px] font-black text-anthracite">{salesData.name}</div>
+              <div class="text-[12px] text-[#64748B] mt-0.5">{salesData.dealerGroup}</div>
+            </div>
+            <div class="text-[13px] font-bold text-anthracite">{salesData.whatsappDisplay}</div>
+            <a
+              href={waUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block w-full bg-brand-red hover:bg-anthracite text-white text-[12.5px] font-bold py-2.5 px-5 rounded-full transition-colors"
+            >
+              Konsultasi WhatsApp
+            </a>
+          </div>
+        </aside>
       </div>
     </div>
   </section>

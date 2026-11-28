@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { salesData, getWhatsAppLink } from '../../data/sales';
 
 const waConsult = getWhatsAppLink(`Halo Pak ${salesData.name}, saya ingin konsultasi pengadaan unit truk Isuzu di Tangerang.`);
@@ -25,7 +26,7 @@ const heroSlides = [
 
 <section
   id="hero-carousel"
-  class="relative w-full bg-[#0B111B] text-white overflow-hidden min-h-[540px] sm:min-h-[600px] lg:min-h-[640px] flex items-center cursor-grab active:cursor-grabbing select-none"
+  class="relative w-full bg-white text-anthracite border-b border-concrete overflow-hidden min-h-[270px] sm:min-h-[600px] lg:min-h-[640px] flex items-center cursor-grab active:cursor-grabbing select-none"
 >
   <!-- Horizontal Sliding Background Track -->
   <div class="absolute inset-0 overflow-hidden pointer-events-none">
@@ -33,48 +34,52 @@ const heroSlides = [
       id="hero-track"
       class="flex h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] will-change-transform"
     >
-      {heroSlides.map((slide) => (
+      {heroSlides.map((slide, idx) => (
         <div class="w-full h-full shrink-0 relative">
-          <img
+          <Image
             src={slide.img}
             alt={slide.label}
-            class="w-full h-full object-cover object-center sm:object-right opacity-75"
+            width={1400}
+            height={989}
+            class="w-full h-full object-cover object-right"
             draggable="false"
+            loading="eager"
+            decoding={idx === 0 ? 'sync' : 'async'}
           />
         </div>
       ))}
     </div>
     <div
-      class="absolute inset-0"
-      style="background: linear-gradient(90deg, rgba(11,17,27,0.95) 0%, rgba(11,17,27,0.82) 48%, rgba(11,17,27,0.35) 100%);"
+      class="absolute inset-0 sm:hidden"
+      style="background: linear-gradient(90deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.72) 55%, rgba(255,255,255,0.15) 100%);"
     ></div>
     <div
-      class="absolute inset-0"
-      style="background: linear-gradient(180deg, rgba(11,17,27,0.2) 0%, rgba(11,17,27,0.8) 100%);"
+      class="absolute inset-0 hidden sm:block"
+      style="background: linear-gradient(90deg, rgba(255,255,255,0.82) 0%, rgba(255,255,255,0.52) 38%, rgba(255,255,255,0) 62%);"
     ></div>
   </div>
 
   <!-- Foreground Content -->
-  <div class="relative z-10 max-w-360 w-full mx-auto px-4 sm:px-6 py-16 sm:py-20 lg:py-24">
-    <div class="max-w-2xl space-y-6 animate-hero-reveal">
-      <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-black tracking-[-0.03em] text-white leading-[1.04]">
+  <div class="relative z-10 max-w-360 w-full mx-auto px-4 sm:px-6 py-8 sm:py-20 lg:py-24">
+    <div class="max-w-2xl space-y-3 sm:space-y-6 animate-hero-reveal">
+      <h1 class="font-display text-2xl sm:text-5xl lg:text-[3.5rem] font-black tracking-[-0.03em] text-anthracite leading-[1.08] sm:leading-[1.04] max-w-[260px] sm:max-w-none">
         Dealer Truk dan Niaga Isuzu Tangerang
       </h1>
 
-      <p class="text-[15.5px] sm:text-[16px] text-[#CBD5E1] leading-relaxed max-w-xl">
-        Pengadaan unit Isuzu Traga, Elf, Giga, dan MU-X dari <strong class="text-white">{salesData.dealerGroup} ({salesData.dealer})</strong>, Cikupa, Kab. Tangerang. Dilayani langsung oleh {salesData.name} untuk pembelian tunai, kredit, maupun armada perusahaan.
+      <p class="text-[12.5px] sm:text-[16px] text-[#334155] leading-relaxed max-w-[250px] sm:max-w-xl line-clamp-2 sm:line-clamp-none">
+        Pengadaan unit Isuzu Traga, Elf, Giga, dan Bus dari <strong class="text-anthracite">{salesData.dealerGroup} ({salesData.dealer})</strong>, Cikupa, Kab. Tangerang. Dilayani langsung oleh {salesData.name} untuk pembelian tunai, kredit, maupun armada perusahaan.
       </p>
 
-      <div class="flex flex-wrap items-center gap-3.5 pt-2">
+      <div class="flex flex-wrap items-center gap-2.5 sm:gap-3.5 pt-1 sm:pt-2">
         <a
           href={waConsult}
           target="_blank"
           rel="noopener noreferrer"
-          class="group inline-flex items-center gap-3.5 bg-brand-red hover:bg-white hover:text-anthracite text-white text-[14px] font-bold pl-6 pr-2.5 py-2.5 rounded-full transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+          class="group inline-flex items-center gap-2 sm:gap-3.5 bg-brand-red hover:bg-anthracite text-white text-[12px] sm:text-[14px] font-bold pl-4 pr-1.5 py-1.5 sm:pl-6 sm:pr-2.5 sm:py-2.5 rounded-full transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
         >
-          <span>Konsultasi via WhatsApp</span>
-          <span class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:scale-105 group-hover:bg-anthracite group-hover:text-white">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <span>Konsultasi WA</span>
+          <span class="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-white/15 flex items-center justify-center transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:scale-105 group-hover:bg-white group-hover:text-anthracite">
+            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
             </svg>
           </span>
@@ -82,24 +87,24 @@ const heroSlides = [
 
         <a
           href="/pricelist/"
-          class="inline-flex items-center justify-center bg-white/10 hover:bg-white hover:text-anthracite ring-1 ring-white/25 text-white text-[14px] font-bold px-6 py-3.5 rounded-full transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+          class="inline-flex items-center justify-center bg-white/90 hover:bg-anthracite hover:text-white ring-1 ring-concrete text-anthracite text-[12px] sm:text-[14px] font-bold px-4 py-2 sm:px-6 sm:py-3.5 rounded-full transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
         >
-          Lihat Daftar Harga OTR
+          Daftar Harga OTR
         </a>
       </div>
 
-      <div class="pt-6 border-t border-white/15 w-fit flex flex-wrap gap-x-10 gap-y-3 text-[13px]">
+      <div class="hidden sm:flex pt-6 border-t border-black/10 w-fit flex-wrap gap-x-10 gap-y-3 text-[13px]">
         <div>
-          <span class="block font-bold text-white">Traga, Elf, Giga, MU-X</span>
-          <span class="text-[#94A3B8]">Lini Unit Euro 4</span>
+          <span class="block font-bold text-anthracite">Traga, Elf, Giga, Bus</span>
+          <span class="text-[#64748B]">Lini Unit Euro 4</span>
         </div>
         <div>
-          <span class="block font-bold text-white">Box, Bak, Wingbox, Dump</span>
-          <span class="text-[#94A3B8]">Karoseri &amp; SRUT</span>
+          <span class="block font-bold text-anthracite">Box, Bak, Wingbox, Dump</span>
+          <span class="text-[#64748B]">Karoseri &amp; SRUT</span>
         </div>
         <div>
-          <span class="block font-bold text-white">Tangerang &amp; Banten</span>
-          <span class="text-[#94A3B8]">Area Pengiriman</span>
+          <span class="block font-bold text-anthracite">Tangerang &amp; Banten</span>
+          <span class="text-[#64748B]">Area Pengiriman</span>
         </div>
       </div>
     </div>
@@ -109,7 +114,7 @@ const heroSlides = [
   <a
     href="#katalog"
     aria-label="Gulir ke bawah"
-    class="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 w-10 h-10 rounded-full flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 transition-colors"
+    class="hidden sm:flex absolute bottom-5 left-1/2 -translate-x-1/2 z-20 w-10 h-10 rounded-full items-center justify-center text-anthracite/70 hover:text-anthracite hover:bg-black/5 transition-colors"
   >
     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />

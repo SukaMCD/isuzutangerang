@@ -1,29 +1,176 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { salesData } from '../data/sales';
+import { salesData, getWhatsAppLink } from '../data/sales';
+
+const waUrl = getWhatsAppLink(`Halo Pak ${salesData.name}, saya ingin berkonsultasi mengenai Syarat & Ketentuan pemesanan unit Isuzu.`);
 ---
 
 <Layout
-  title="Syarat & Ketentuan | Isuzu Tangerang"
-  description={`Syarat dan ketentuan informasi harga, promo, dan transaksi pembelian unit Isuzu di ${salesData.dealerGroup}.`}
+  title="Syarat & Ketentuan (Terms & Conditions) | Isuzu Tangerang - Adi Pratama"
+  description={`Syarat dan ketentuan umum pemesanan kendaraan, proses kredit, karoseri, booking fee, dan serah terima unit ${salesData.dealerGroup} (${salesData.dealer}).`}
   currentPath="/syarat-ketentuan/"
 >
-  <section class="bg-white py-12 sm:py-16">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 space-y-5">
-      <div class="border-b border-concrete pb-4">
-        <span class="text-[11px] font-bold uppercase tracking-wider text-brand-red">Legal</span>
-        <h1 class="font-display text-2xl sm:text-3xl font-black text-anthracite mt-1">Syarat &amp; Ketentuan</h1>
+  <section class="bg-off-white py-10 sm:py-14 border-b border-concrete text-anthracite">
+    <div class="max-w-360 mx-auto px-4 sm:px-6 space-y-8">
+      <!-- Header -->
+      <div class="space-y-2 border-b border-concrete pb-6">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-[12px] font-semibold text-[#64748B]">
+          <a href="/" class="hover:text-brand-red transition-colors">Beranda</a>
+          <span>/</span>
+          <span class="text-anthracite">Syarat &amp; Ketentuan</span>
+        </nav>
+        <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-red pt-1">
+          Ketentuan Layanan &amp; Transaksi
+        </div>
+        <h1 class="font-display text-2xl sm:text-3xl font-black tracking-[-0.02em] text-anthracite">
+          Syarat &amp; Ketentuan
+        </h1>
+        <p class="text-[13.5px] text-[#64748B] max-w-3xl leading-relaxed">
+          Ketentuan transaksi resmi pembelian kendaraan niaga Isuzu melalui sales consultant resmi {salesData.dealerGroup} ({salesData.dealer}).
+        </p>
       </div>
-      <div class="space-y-4 text-[14px] text-[#334155] leading-relaxed">
-        <p>
-          1. Informasi harga OTR, simulasi kredit, dan ketersediaan unit di website ini bersifat informatif dan dapat berubah sewaktu-waktu mengikuti kebijakan dealer <strong>{salesData.dealer}</strong> serta pihak leasing rekanan.
-        </p>
-        <p>
-          2. Pengajuan kredit perorangan maupun perusahaan (PT/CV) mengikuti ketentuan verifikasi dan persetujuan dari lembaga pembiayaan terkait.
-        </p>
-        <p>
-          3. Seluruh transaksi pembayaran resmi (Booking Fee, DP, dan Pelunasan) hanya sah apabila ditransfer langsung ke rekening resmi perusahaan <strong>{salesData.bankAccountHolder} ({salesData.bankName} {salesData.bankBranch} No. Rek: {salesData.bankAccountNumber})</strong>.
-        </p>
+
+      <!-- 2-Column Content -->
+      <div class="flex flex-col lg:flex-row gap-8 items-start">
+        <!-- Main Document -->
+        <div class="flex-1 w-full bg-white border border-concrete rounded-2xl p-6 sm:p-10 space-y-8 leading-relaxed text-[14.5px] text-[#475569]">
+          <div class="space-y-2.5">
+            <h2 class="font-display text-lg sm:text-xl font-black text-anthracite">
+              1. Ketentuan Umum Layanan Website
+            </h2>
+            <p>
+              Dengan mengakses dan memanfaatkan informasi di situs web ini, Anda menyetujui untuk terikat dengan Syarat &amp; Ketentuan ini. Informasi harga OTR, paket kredit, dan spesifikasi unit yang ditampilkan ditujukan untuk wilayah pemasaran <strong class="text-anthracite">{salesData.city}</strong>.
+            </p>
+            <p>
+              Penetapan biaya BBN (Bea Balik Nama) luar daerah diatur berdasarkan ketentuan tarif pajak daerah masing-masing domisili KTP atau legalitas perusahaan pemesan.
+            </p>
+          </div>
+
+          <div class="space-y-2.5">
+            <h2 class="font-display text-lg sm:text-xl font-black text-anthracite">
+              2. Prosedur Pemesanan &amp; Penerbitan SPK
+            </h2>
+            <p>
+              Pemesanan unit kendaraan dianggap sah dan mengikat apabila telah memenuhi syarat berikut:
+            </p>
+            <ol class="list-decimal pl-5 space-y-2">
+              <li>Konsumen mengisi dan menandatangani formulir resmi <strong class="text-anthracite">Surat Pesanan Kendaraan (SPK)</strong> dari {salesData.dealer}.</li>
+              <li>Melampirkan salinan identitas resmi (KTP pemohon dan pasangan untuk kredit perorangan, atau KTP direksi &amp; legalitas PT/CV untuk badan usaha).</li>
+              <li>Menyetorkan uang tanda jadi (<em>Booking Fee</em>) ke rekening resmi perusahaan {salesData.bankAccountHolder}.</li>
+            </ol>
+          </div>
+
+          <div class="space-y-2.5">
+            <h2 class="font-display text-lg sm:text-xl font-black text-anthracite">
+              3. Ketentuan Pembayaran Resmi
+            </h2>
+            <div class="bg-[#FFF5F5] border-l-4 border-brand-red rounded-r-xl p-4 sm:p-5">
+              <p class="text-[13px] sm:text-[13.5px] font-semibold text-brand-red">
+                WASPADA PENIPUAN: Segala pembayaran (Booking Fee, TDP, Pelunasan Tunai, maupun Karoseri) HANYA diakui sah apabila ditransfer langsung ke rekening resmi berbadan hukum:
+              </p>
+              <p class="mt-1.5 font-bold text-anthracite text-[13.5px]">
+                {salesData.bankAccountHolder} ({salesData.bankName} {salesData.bankBranch}) &mdash; <span class="font-mono">No. Rek: {salesData.bankAccountNumber}</span>
+              </p>
+            </div>
+            <p>
+              Perusahaan dan sales consultant tidak bertanggung jawab atas pembayaran tunai atau transfer yang dilakukan kepada rekening perorangan atau pihak ketiga yang tidak terafiliasi resmi.
+            </p>
+          </div>
+
+          <div class="space-y-2.5">
+            <h2 class="font-display text-lg sm:text-xl font-black text-anthracite">
+              4. Ketentuan Pembiayaan Kredit (Leasing)
+            </h2>
+            <ul class="list-disc pl-5 space-y-2">
+              <li>Keputusan persetujuan (<em>approval</em>) atau penolakan pengajuan kredit sepenuhnya merupakan kewenangan lembaga pembiayaan / bank rekanan yang terdaftar dan diawasi oleh OJK.</li>
+              <li>Sales consultant mendampingi pengecekan kelengkapan dokumen dan proses survei kredit untuk perorangan maupun badan usaha.</li>
+              <li>Apabila pengajuan kredit ditolak secara resmi oleh pihak leasing di luar kelalaian konsumen, pengembalian <em>booking fee</em> mengikuti prosedur refund resmi yang berlaku pada {salesData.dealer}.</li>
+            </ul>
+          </div>
+
+          <div class="space-y-2.5">
+            <h2 class="font-display text-lg sm:text-xl font-black text-anthracite">
+              5. Pembuatan Karoseri &amp; Dokumen SRUT
+            </h2>
+            <p>
+              Untuk pemesanan unit beserta karoseri (Box Aluminium/Besi, Bak, Wingbox, Dump Truck, Tangki, atau Microbus), estimasi waktu pengerjaan karoseri dan penerbitan dokumen <strong class="text-anthracite">SRUT (Sertifikat Registrasi Uji Tipe)</strong> disesuaikan dengan tipe aplikasi dan antrean bengkel karoseri resmi yang disepakati pada SPK.
+            </p>
+          </div>
+
+          <div class="space-y-2.5">
+            <h2 class="font-display text-lg sm:text-xl font-black text-anthracite">
+              6. Garansi Unit &amp; Hukum yang Berlaku
+            </h2>
+            <p>
+              Setiap unit baru Isuzu mendapatkan garansi resmi sesuai ketentuan PT Isuzu Astra Motor Indonesia (3 tahun / 100.000 km untuk Traga &amp; Elf Series, serta ketentuan garansi Giga sesuai buku servis/brosur resmi) sepanjang perawatan berkala dilakukan di bengkel resmi Isuzu.
+            </p>
+            <p>
+              Syarat &amp; Ketentuan ini tunduk pada hukum Negara Republik Indonesia (termasuk ketentuan Kitab Undang-Undang Hukum Perdata, UU Perlindungan Konsumen No. 8 Tahun 1999, dan UU ITE).
+            </p>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="w-full lg:w-80 shrink-0 space-y-5 lg:sticky lg:top-24">
+          <div class="bg-white border border-concrete rounded-2xl p-5">
+            <h3 class="text-[11px] font-black uppercase tracking-wider text-anthracite border-b border-concrete pb-3 mb-3">
+              Dokumen Informasi Legal
+            </h3>
+            <nav class="space-y-1.5 text-[12.5px] font-bold">
+              <a
+                href="/disclaimer/"
+                class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[#475569] hover:bg-off-white hover:text-anthracite transition-colors"
+              >
+                <span>Disclaimer Sales</span>
+                <svg class="w-3.5 h-3.5 text-[#94A3B8]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+              </a>
+              <a
+                href="/kebijakan-privasi/"
+                class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[#475569] hover:bg-off-white hover:text-anthracite transition-colors"
+              >
+                <span>Kebijakan Privasi</span>
+                <svg class="w-3.5 h-3.5 text-[#94A3B8]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+              </a>
+              <a
+                href="/syarat-ketentuan/"
+                class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-brand-red text-white"
+              >
+                <span>Syarat &amp; Ketentuan</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+              </a>
+            </nav>
+          </div>
+
+          <div class="bg-white border border-concrete rounded-2xl p-5 space-y-2.5">
+            <div class="text-[10.5px] font-black uppercase tracking-[0.16em] text-brand-red">Keamanan Transaksi</div>
+            <div class="font-display text-[15px] font-black text-anthracite leading-snug">
+              Rekening Resmi Perusahaan
+            </div>
+            <p class="text-[12.5px] text-[#64748B] leading-relaxed">
+              Semua transaksi wajib ditransfer ke <strong class="text-anthracite">{salesData.bankAccountHolder}</strong> ({salesData.bankName} {salesData.bankBranch}).
+            </p>
+            <div class="font-mono text-[13.5px] font-black text-anthracite pt-1 border-t border-concrete">
+              No. Rek: {salesData.bankAccountNumber}
+            </div>
+          </div>
+
+          <div class="bg-white border border-concrete rounded-2xl p-5 text-center space-y-3">
+            <div class="text-[10.5px] font-black uppercase tracking-[0.16em] text-[#64748B]">Sales Consultant Resmi</div>
+            <div>
+              <div class="font-display text-[17px] font-black text-anthracite">{salesData.name}</div>
+              <div class="text-[12px] text-[#64748B] mt-0.5">{salesData.dealerGroup}</div>
+            </div>
+            <div class="text-[13px] font-bold text-anthracite">{salesData.whatsappDisplay}</div>
+            <a
+              href={waUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block w-full bg-brand-red hover:bg-anthracite text-white text-[12.5px] font-bold py-2.5 px-5 rounded-full transition-colors"
+            >
+              Konsultasi WhatsApp
+            </a>
+          </div>
+        </aside>
       </div>
     </div>
   </section>

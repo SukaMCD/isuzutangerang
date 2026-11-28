@@ -1,44 +1,175 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { salesData } from '../data/sales';
+import { salesData, getWhatsAppLink } from '../data/sales';
+
+const waUrl = getWhatsAppLink(`Halo Pak ${salesData.name}, saya membaca halaman Disclaimer dan ingin memastikan info pemesanan unit Isuzu.`);
 ---
 
 <Layout
-  title="Disclaimer & Informasi Pembayaran Resmi | Isuzu Tangerang"
-  description={`Informasi resmi pembayaran ke rekening ${salesData.bankAccountHolder} dan disclaimer website sales konsultan ${salesData.dealerGroup}.`}
+  title="Disclaimer Hukum Sales Independen | Isuzu Tangerang - Adi Pratama"
+  description={`Pernyataan hukum dan penafian (disclaimer) resmi website independen ${salesData.role} ${salesData.dealerGroup} (${salesData.dealer}).`}
   currentPath="/disclaimer/"
 >
-  <section class="bg-white py-12 sm:py-16">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 space-y-6">
-      <div class="border-b border-concrete pb-4">
-        <span class="text-[10px] font-black uppercase tracking-widest text-brand-red">Legal &amp; Transaksi Aman</span>
-        <h1 class="text-2xl sm:text-3xl font-black text-anthracite mt-1">Disclaimer &amp; Informasi Pembayaran Resmi</h1>
+  <section class="bg-off-white py-10 sm:py-14 border-b border-concrete text-anthracite">
+    <div class="max-w-360 mx-auto px-4 sm:px-6 space-y-8">
+      <!-- Header -->
+      <div class="space-y-2 border-b border-concrete pb-6">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-[12px] font-semibold text-[#64748B]">
+          <a href="/" class="hover:text-brand-red transition-colors">Beranda</a>
+          <span>/</span>
+          <span class="text-anthracite">Disclaimer Sales</span>
+        </nav>
+        <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-red pt-1">
+          Pernyataan Hukum &amp; Independensi
+        </div>
+        <h1 class="font-display text-2xl sm:text-3xl font-black tracking-[-0.02em] text-anthracite">
+          Disclaimer Hukum Sales Independen
+        </h1>
+        <p class="text-[13.5px] text-[#64748B] max-w-3xl leading-relaxed">
+          Transparansi, integritas, dan keamanan transaksi adalah komitmen utama kami. Mohon membaca penafian hukum ini sebelum menggunakan layanan informasi dan pemesanan kami.
+        </p>
       </div>
 
-      <div class="space-y-4 text-[14px] text-[#374151] leading-relaxed">
-        <p>
-          Website ini dikelola secara independen oleh <strong>{salesData.name}</strong> ({salesData.role}) di <strong>{salesData.dealerGroup} ({salesData.dealer})</strong> sebagai media informasi katalog, promo, dan konsultasi pembelian kendaraan Isuzu wilayah Tangerang dan sekitarnya.
-        </p>
+      <!-- 2-Column Content -->
+      <div class="flex flex-col lg:flex-row gap-8 items-start">
+        <!-- Main Document -->
+        <div class="flex-1 w-full bg-white border border-concrete rounded-2xl p-6 sm:p-10 space-y-8 leading-relaxed text-[14.5px] text-[#475569]">
+          <!-- Highlight Box Rekening Resmi -->
+          <div class="bg-[#FFF5F5] border-l-4 border-brand-red rounded-r-xl p-4 sm:p-6">
+            <div class="flex items-start gap-3">
+              <svg class="w-6 h-6 text-brand-red shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+              <div>
+                <h2 class="font-display text-[15px] font-black text-brand-red uppercase tracking-wide">
+                  Pemberitahuan Keamanan Transaksi (PENTING)
+                </h2>
+                <p class="mt-1 text-[#334155] text-[13px] sm:text-[13.5px]">
+                  Seluruh transaksi keuangan &mdash; termasuk <strong>Booking Fee, Uang Muka (DP), dan Pelunasan Kendaraan</strong> &mdash; <strong>HANYA DAN WAJIB</strong> ditransfer langsung ke rekening resmi perusahaan atas nama <strong>{salesData.bankAccountHolder}</strong> ({salesData.bankName} {salesData.bankBranch} No. Rek: <strong class="font-mono">{salesData.bankAccountNumber}</strong>). Sales consultant tidak pernah dan dilarang keras menerima pembayaran ke rekening pribadi dalam bentuk apa pun.
+                </p>
+              </div>
+            </div>
+          </div>
 
-        <div class="p-5 bg-off-white border-l-4 border-brand-red space-y-1.5">
-          <div class="font-black text-anthracite text-[15px]">Rekening Pembayaran Resmi Perusahaan</div>
-          <p class="text-[13.5px]">
-            Seluruh pembayaran Booking Fee, Uang Muka (DP), maupun Pelunasan kendaraan <strong>wajib ditransfer langsung</strong> ke rekening resmi perusahaan:
-          </p>
-          <p class="font-bold text-anthracite">
-            {salesData.bankAccountHolder}<br />
-            {salesData.bankName} {salesData.bankBranch}, No. Rek: {salesData.bankAccountNumber}
-          </p>
+          <div class="space-y-2.5">
+            <h2 class="font-display text-lg sm:text-xl font-black text-anthracite">
+              1. Status Pengelola Website &amp; Independensi Pemasaran
+            </h2>
+            <p>
+              Website ini dimiliki, dikelola, dan dioperasikan secara independen oleh <strong class="text-anthracite">{salesData.name}</strong>, yang bertindak sebagai <strong class="text-anthracite">{salesData.role}</strong> pada dealer resmi <strong class="text-anthracite">{salesData.dealerGroup} ({salesData.dealer})</strong>, beralamat di {salesData.address}.
+            </p>
+            <p>
+              Website ini berfungsi sebagai media informasi produk niaga Isuzu, simulasi kredit, konsultasi karoseri, serta sarana komunikasi calon konsumen di wilayah Tangerang, Banten, dan Jabodetabek dengan sales consultant resmi kami.
+            </p>
+          </div>
+
+          <div class="space-y-2.5">
+            <h2 class="font-display text-lg sm:text-xl font-black text-anthracite">
+              2. Hubungan dengan Agen Pemegang Merek (APM)
+            </h2>
+            <p>
+              Website ini <strong class="text-anthracite">BUKAN</strong> merupakan website korporat resmi dari <strong class="text-anthracite">PT Isuzu Astra Motor Indonesia (PT IAMI)</strong> selaku Agen Pemegang Merek (APM) Isuzu di Indonesia.
+            </p>
+            <p>
+              Seluruh materi promosi, artikel panduan, serta simulasi penawaran yang termuat di dalam situs web ini merupakan inisiatif independen sales consultant untuk mempermudah pelaku usaha memperoleh informasi kendaraan niaga Isuzu.
+            </p>
+          </div>
+
+          <div class="space-y-2.5">
+            <h2 class="font-display text-lg sm:text-xl font-black text-anthracite">
+              3. Hak Kekayaan Intelektual &amp; Merek Dagang
+            </h2>
+            <p>
+              Logo dan merek dagang <em>&ldquo;ISUZU&rdquo;</em>, serta nama model kendaraan (seperti <em>Traga, Elf NLR, Elf NMR, Elf NPS, Elf NQR, Giga FRR, FTR, FVR, FVM, FVZ, GVR, GVZ, GXZ</em>) adalah hak kekayaan intelektual terdaftar milik <strong class="text-anthracite">Isuzu Motors Limited</strong> dan <strong class="text-anthracite">PT Isuzu Astra Motor Indonesia</strong>.
+            </p>
+            <p>
+              Pemuatan logo, nama model, foto unit, dan brosur teknis resmi semata-mata bersifat informatif dan referensial dalam rangka mendukung aktivitas penjualan resmi dealer {salesData.dealerGroup} ({salesData.dealer}).
+            </p>
+          </div>
+
+          <div class="space-y-2.5">
+            <h2 class="font-display text-lg sm:text-xl font-black text-anthracite">
+              4. Akurasi Harga, Spesifikasi, &amp; Program Promo
+            </h2>
+            <p>
+              Informasi harga On The Road (OTR) BBN Chassis Plat Putih untuk lini Traga &amp; Elf, harga Off The Road untuk lini Isuzu Giga &amp; Elf NPS 4x4, serta program kredit yang ditampilkan disusun berdasarkan daftar harga terbaru saat materi diterbitkan.
+            </p>
+            <p>
+              Harga, ketersediaan unit, spesifikasi teknis pabrikan, serta regulasi pembiayaan leasing dapat berubah sewaktu-waktu tanpa pemberitahuan sebelumnya. Angka final yang mengikat secara hukum adalah angka resmi yang tercantum pada <strong class="text-anthracite">Surat Pesanan Kendaraan (SPK)</strong> resmi {salesData.dealer} dan persetujuan kontrak leasing.
+            </p>
+          </div>
+
+          <div class="space-y-2.5">
+            <h2 class="font-display text-lg sm:text-xl font-black text-anthracite">
+              5. Batasan Tanggung Jawab (Limitation of Liability)
+            </h2>
+            <p>
+              Pengelola situs tidak bertanggung jawab atas kerugian finansial atau materiil yang timbul akibat transaksi yang dilakukan di luar prosedur resmi yang telah ditetapkan, termasuk apabila konsumen mentransfer dana ke rekening pribadi oknum yang mengatasnamakan dealer atau sales consultant kami.
+            </p>
+          </div>
         </div>
 
-        <p>
-          Kami tidak pernah meminta transfer ke rekening pribadi. Harga OTR, spesifikasi, dan program promo dapat berubah sewaktu-waktu mengikuti kebijakan dealer dan leasing rekanan.
-        </p>
+        <!-- Sidebar -->
+        <aside class="w-full lg:w-80 shrink-0 space-y-5 lg:sticky lg:top-24">
+          <div class="bg-white border border-concrete rounded-2xl p-5">
+            <h3 class="text-[11px] font-black uppercase tracking-wider text-anthracite border-b border-concrete pb-3 mb-3">
+              Dokumen Informasi Legal
+            </h3>
+            <nav class="space-y-1.5 text-[12.5px] font-bold">
+              <a
+                href="/disclaimer/"
+                class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-brand-red text-white"
+              >
+                <span>Disclaimer Sales</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+              </a>
+              <a
+                href="/kebijakan-privasi/"
+                class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[#475569] hover:bg-off-white hover:text-anthracite transition-colors"
+              >
+                <span>Kebijakan Privasi</span>
+                <svg class="w-3.5 h-3.5 text-[#94A3B8]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+              </a>
+              <a
+                href="/syarat-ketentuan/"
+                class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[#475569] hover:bg-off-white hover:text-anthracite transition-colors"
+              >
+                <span>Syarat &amp; Ketentuan</span>
+                <svg class="w-3.5 h-3.5 text-[#94A3B8]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+              </a>
+            </nav>
+          </div>
 
-        <div class="pt-4 border-t border-concrete text-[13px] text-[#686D71]">
-          <strong>Alamat Dealer:</strong> {salesData.address}<br />
-          <strong>Website Grup Resmi:</strong> <a href={salesData.websiteGroup} target="_blank" rel="noopener noreferrer" class="text-brand-red underline">www.tmsisuzu.co.id</a>
-        </div>
+          <div class="bg-white border border-concrete rounded-2xl p-5 space-y-2.5">
+            <div class="text-[10.5px] font-black uppercase tracking-[0.16em] text-brand-red">Keamanan Transaksi</div>
+            <div class="font-display text-[15px] font-black text-anthracite leading-snug">
+              Rekening Resmi Perusahaan
+            </div>
+            <p class="text-[12.5px] text-[#64748B] leading-relaxed">
+              Semua transaksi wajib ditransfer ke <strong class="text-anthracite">{salesData.bankAccountHolder}</strong> ({salesData.bankName} {salesData.bankBranch}).
+            </p>
+            <div class="font-mono text-[13.5px] font-black text-anthracite pt-1 border-t border-concrete">
+              No. Rek: {salesData.bankAccountNumber}
+            </div>
+          </div>
+
+          <div class="bg-white border border-concrete rounded-2xl p-5 text-center space-y-3">
+            <div class="text-[10.5px] font-black uppercase tracking-[0.16em] text-[#64748B]">Sales Consultant Resmi</div>
+            <div>
+              <div class="font-display text-[17px] font-black text-anthracite">{salesData.name}</div>
+              <div class="text-[12px] text-[#64748B] mt-0.5">{salesData.dealerGroup}</div>
+            </div>
+            <div class="text-[13px] font-bold text-anthracite">{salesData.whatsappDisplay}</div>
+            <a
+              href={waUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block w-full bg-brand-red hover:bg-anthracite text-white text-[12.5px] font-bold py-2.5 px-5 rounded-full transition-colors"
+            >
+              Konsultasi WhatsApp
+            </a>
+          </div>
+        </aside>
       </div>
     </div>
   </section>

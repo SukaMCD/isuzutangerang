@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 ---
 
@@ -11,12 +12,13 @@ import Layout from '../layouts/Layout.astro';
 >
   <section class="min-h-screen bg-[#0D0D0D] text-white flex items-center justify-center px-4">
     <div class="max-w-md text-center space-y-5">
-      <img
+      <Image
         src="/images/logo/isuzu-logo-footer.webp"
         alt="ISUZU"
+        width={592}
+        height={98}
         class="h-6 w-auto mx-auto object-contain opacity-90"
       />
-      <div class="font-display text-7xl font-black text-brand-red tracking-tight">404</div>
       <h1 class="font-display text-2xl font-black">Halaman Tidak Ditemukan</h1>
       <p class="text-[13.5px] text-[#94A3B8] leading-relaxed">
         Maaf, halaman yang Anda cari belum tersedia atau telah dipindahkan.
