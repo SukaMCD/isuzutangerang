@@ -1,0 +1,192 @@
+---
+import { salesData, getWhatsAppLink } from '../../data/sales';
+
+const waConsult = getWhatsAppLink(`Halo Pak ${salesData.name}, saya ingin konsultasi pengadaan unit truk Isuzu di Tangerang.`);
+
+const heroSlides = [
+  {
+    label: 'Isuzu Elf NMR (6 Ban)',
+    img: '/images/cars/elf-nmr.webp'
+  },
+  {
+    label: 'Isuzu Traga Euro 4',
+    img: '/images/cars/traga.webp'
+  },
+  {
+    label: 'Isuzu Giga FVR / FVM',
+    img: '/images/cars/giga-fvr.webp'
+  },
+  {
+    label: 'Isuzu Elf NLR (4 Ban)',
+    img: '/images/cars/elf-nlr.webp'
+  }
+];
+---
+
+<section
+  id="hero-carousel"
+  class="relative w-full bg-[#0B111B] text-white overflow-hidden min-h-[540px] sm:min-h-[600px] lg:min-h-[640px] flex items-center cursor-grab active:cursor-grabbing select-none"
+>
+  <!-- Horizontal Sliding Background Track -->
+  <div class="absolute inset-0 overflow-hidden pointer-events-none">
+    <div
+      id="hero-track"
+      class="flex h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] will-change-transform"
+    >
+      {heroSlides.map((slide) => (
+        <div class="w-full h-full shrink-0 relative">
+          <img
+            src={slide.img}
+            alt={slide.label}
+            class="w-full h-full object-cover object-center sm:object-right opacity-75"
+            draggable="false"
+          />
+        </div>
+      ))}
+    </div>
+    <div
+      class="absolute inset-0"
+      style="background: linear-gradient(90deg, rgba(11,17,27,0.95) 0%, rgba(11,17,27,0.82) 48%, rgba(11,17,27,0.35) 100%);"
+    ></div>
+    <div
+      class="absolute inset-0"
+      style="background: linear-gradient(180deg, rgba(11,17,27,0.2) 0%, rgba(11,17,27,0.8) 100%);"
+    ></div>
+  </div>
+
+  <!-- Foreground Content -->
+  <div class="relative z-10 max-w-360 w-full mx-auto px-4 sm:px-6 py-16 sm:py-20 lg:py-24">
+    <div class="max-w-2xl space-y-6 animate-hero-reveal">
+      <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-black tracking-[-0.03em] text-white leading-[1.04]">
+        Dealer Truk dan Niaga Isuzu Tangerang
+      </h1>
+
+      <p class="text-[15.5px] sm:text-[16px] text-[#CBD5E1] leading-relaxed max-w-xl">
+        Pengadaan unit Isuzu Traga, Elf, Giga, dan MU-X dari <strong class="text-white">{salesData.dealerGroup} ({salesData.dealer})</strong>, Cikupa, Kab. Tangerang. Dilayani langsung oleh {salesData.name} untuk pembelian tunai, kredit, maupun armada perusahaan.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-3.5 pt-2">
+        <a
+          href={waConsult}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group inline-flex items-center gap-3.5 bg-brand-red hover:bg-white hover:text-anthracite text-white text-[14px] font-bold pl-6 pr-2.5 py-2.5 rounded-full transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+        >
+          <span>Konsultasi via WhatsApp</span>
+          <span class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:scale-105 group-hover:bg-anthracite group-hover:text-white">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+            </svg>
+          </span>
+        </a>
+
+        <a
+          href="/pricelist/"
+          class="inline-flex items-center justify-center bg-white/10 hover:bg-white hover:text-anthracite ring-1 ring-white/25 text-white text-[14px] font-bold px-6 py-3.5 rounded-full transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+        >
+          Lihat Daftar Harga OTR
+        </a>
+      </div>
+
+      <div class="pt-6 border-t border-white/15 w-fit flex flex-wrap gap-x-10 gap-y-3 text-[13px]">
+        <div>
+          <span class="block font-bold text-white">Traga, Elf, Giga, MU-X</span>
+          <span class="text-[#94A3B8]">Lini Unit Euro 4</span>
+        </div>
+        <div>
+          <span class="block font-bold text-white">Box, Bak, Wingbox, Dump</span>
+          <span class="text-[#94A3B8]">Karoseri &amp; SRUT</span>
+        </div>
+        <div>
+          <span class="block font-bold text-white">Tangerang &amp; Banten</span>
+          <span class="text-[#94A3B8]">Area Pengiriman</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll Down Chevron -->
+  <a
+    href="#katalog"
+    aria-label="Gulir ke bawah"
+    class="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 w-10 h-10 rounded-full flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 transition-colors"
+  >
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+    </svg>
+  </a>
+</section>
+
+<script define:vars={{ slideCount: heroSlides.length }}>
+  const hero = document.getElementById('hero-carousel');
+  const track = document.getElementById('hero-track');
+
+  let current = 0;
+  let startX = 0;
+  let deltaX = 0;
+  let isDragging = false;
+  let autoTimer;
+
+  function render(offsetPx = 0, animate = true) {
+    if (!track) return;
+    track.style.transition = animate
+      ? 'transform 0.7s cubic-bezier(0.32, 0.72, 0, 1)'
+      : 'none';
+    track.style.transform = `translate3d(calc(-${current * 100}% + ${offsetPx}px), 0, 0)`;
+  }
+
+  function nextSlide() {
+    current = (current + 1) % slideCount;
+    render(0, true);
+  }
+
+  function prevSlide() {
+    current = (current - 1 + slideCount) % slideCount;
+    render(0, true);
+  }
+
+  function startAuto() {
+    stopAuto();
+    autoTimer = setInterval(nextSlide, 5000);
+  }
+
+  function stopAuto() {
+    if (autoTimer) clearInterval(autoTimer);
+  }
+
+  hero?.addEventListener('pointerdown', (e) => {
+    if ((e.target)?.closest('a, button')) return;
+    isDragging = true;
+    startX = e.clientX;
+    deltaX = 0;
+    stopAuto();
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    deltaX = e.clientX - startX;
+    render(deltaX, false);
+  });
+
+  window.addEventListener('pointerup', () => {
+    if (!isDragging) return;
+    isDragging = false;
+    if (deltaX < -60) {
+      nextSlide();
+    } else if (deltaX > 60) {
+      prevSlide();
+    } else {
+      render(0, true);
+    }
+    startAuto();
+  });
+
+  window.addEventListener('pointercancel', () => {
+    if (!isDragging) return;
+    isDragging = false;
+    render(0, true);
+    startAuto();
+  });
+
+  startAuto();
+</script>

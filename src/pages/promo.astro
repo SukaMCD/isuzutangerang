@@ -1,0 +1,203 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { promoList } from '../data/promos';
+import { carsData } from '../data/cars';
+import { salesData, getWhatsAppLink } from '../data/sales';
+
+const enrichedPromos = promoList.map((promo) => {
+  const car = carsData.find((c) => c.slug === promo.carSlug);
+  return { ...promo, car };
+});
+
+const filterBadges = ['Semua', ...promoList.map((p) => p.badge)];
+---
+
+<Layout
+  title="Promo Isuzu Tangerang | Diskon OTR, DP Ringan & Fleet - TMS Isuzu Bitung"
+  description="Promo terbaru unit truk & niaga Isuzu di TMS Isuzu Bitung Tangerang. Hubungi Adi Pratama untuk penawaran terbaik."
+  currentPath="/promo/"
+>
+  <!-- Promo List & Filter -->
+  <section class="bg-off-white py-10 sm:py-14">
+    <div class="max-w-360 mx-auto px-4 sm:px-6 space-y-8">
+      <!-- Header & Filter Bar -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 border-b border-concrete pb-6">
+        <div class="space-y-1.5">
+          <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-red">
+            Penawaran Spesial &middot; {salesData.dealerGroup}
+          </div>
+          <h1 class="font-display text-2xl sm:text-3xl font-black tracking-[-0.02em] text-anthracite">
+            Promo Kredit, Karoseri &amp; Fleet Isuzu Tangerang
+          </h1>
+          <p class="text-[13px] text-[#64748B] max-w-2xl">
+            Pilih program pengadaan unit niaga Isuzu Euro 4 untuk perorangan maupun perusahaan (PT/CV).
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0" id="promo-filter-bar">
+          {filterBadges.map((badge, idx) => (
+            <button
+              type="button"
+              data-filter-badge={badge}
+              class={`promo-filter-btn px-4 py-1.5 rounded-full text-[12px] font-bold transition-colors cursor-pointer border ${
+                idx === 0
+                  ? 'bg-anthracite text-white border-anthracite'
+                  : 'bg-white text-[#475569] border-concrete hover:border-anthracite hover:text-anthracite'
+              }`}
+            >
+              {badge}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8" id="promo-cards-grid">
+        {enrichedPromos.map((promo) => (
+          <article
+            data-promo-badge={promo.badge}
+            class="promo-card bg-white border border-concrete hover:border-anthracite/35 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-200 hover:shadow-lg"
+          >
+            <div>
+              <!-- Card Visual Stage -->
+              <div class="relative bg-[#F8FAFC] border-b border-concrete px-6 pt-5 pb-4">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="bg-brand-red text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full">
+                    {promo.badge}
+                  </span>
+                  <span class="text-[11px] font-semibold text-[#64748B]">
+                    {promo.validPeriod}
+                  </span>
+                </div>
+
+                {promo.car && (
+                  <div class="h-40 sm:h-44 flex items-center justify-center">
+                    <img
+                      src={promo.car.gridImage ?? promo.car.image}
+                      alt={promo.car.name}
+                      class="max-h-full max-w-full object-contain drop-shadow-sm"
+                      loading="lazy"
+                    />
+                  </div>
+                )}
+
+                <div class="mt-2 flex items-center justify-between gap-2">
+                  <span class="text-[12px] font-bold text-brand-red">{promo.targetCar}</span>
+                  <span class="text-[11px] font-bold text-anthracite bg-white border border-concrete px-2.5 py-0.5 rounded-full">
+                    {promo.highlight}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Card Content -->
+              <div class="p-6 space-y-4">
+                <div>
+                  <h3 class="font-display text-xl font-black text-anthracite leading-snug">
+                    {promo.title}
+                  </h3>
+                  <p class="text-[13px] text-[#64748B] leading-relaxed mt-2">
+                    {promo.description}
+                  </p>
+                </div>
+
+                <ul class="space-y-2 pt-3 border-t border-concrete/70 text-[12.5px] text-anthracite">
+                  {promo.benefits.map((b) => (
+                    <li class="flex items-start gap-2.5">
+                      <svg class="w-4 h-4 text-brand-red shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <!-- Card Footer Actions -->
+            <div class="px-6 py-4 bg-[#FAFAFB] border-t border-concrete flex items-center justify-between gap-3">
+              <a
+                href={`/model/${promo.carSlug}/`}
+                class="inline-flex items-center gap-1 text-[12.5px] font-bold text-anthracite hover:text-brand-red transition-colors"
+              >
+                <span>Lihat Unit</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </a>
+              <a
+                href={getWhatsAppLink(`Halo Pak ${salesData.name}, saya tertarik dengan ${promo.title}. Bisa info detailnya?`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 bg-brand-red hover:bg-anthracite text-white text-[12.5px] font-bold px-5 py-2.5 rounded-full transition-colors"
+              >
+                <span>Ambil Promo WA</span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom Consultation Strip -->
+  <section class="bg-white border-t border-concrete py-12 sm:py-14">
+    <div class="max-w-360 mx-auto px-4 sm:px-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div class="space-y-1.5 max-w-2xl">
+        <div class="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-red">
+          Simulasi Kredit &amp; Penawaran Khusus
+        </div>
+        <h2 class="font-display text-2xl font-black text-anthracite">
+          Butuh Hitungan DP, Angsuran, atau Pengadaan Fleet?
+        </h2>
+        <p class="text-[13px] text-[#64748B] leading-relaxed">
+          Sampaikan kebutuhan karoseri, kapasitas muatan, atau rencana jumlah unit Anda. {salesData.name} siap membantu menyusun penawaran resmi dari {salesData.dealerGroup}.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <a
+          href={getWhatsAppLink(`Halo Pak ${salesData.name}, saya butuh simulasi kredit dan penawaran harga unit Isuzu.`)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2.5 bg-[#25D366] hover:bg-[#1EB956] text-white text-[13.5px] font-bold px-6 py-3 rounded-full transition-colors"
+        >
+          <span>Chat WhatsApp {salesData.nickname}</span>
+        </a>
+        <a
+          href="/brosur/"
+          class="inline-flex items-center gap-1.5 bg-off-white hover:bg-concrete/50 text-anthracite text-[13px] font-bold px-5 py-3 rounded-full border border-concrete transition-colors"
+        >
+          <span>Unduh Brosur</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('.promo-filter-btn');
+  const promoCards = document.querySelectorAll<HTMLElement>('.promo-card');
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.getAttribute('data-filter-badge');
+
+      filterBtns.forEach((b) => {
+        b.classList.remove('bg-anthracite', 'text-white', 'border-anthracite');
+        b.classList.add('bg-white', 'text-[#475569]', 'border-concrete');
+      });
+      btn.classList.add('bg-anthracite', 'text-white', 'border-anthracite');
+      btn.classList.remove('bg-white', 'text-[#475569]', 'border-concrete');
+
+      promoCards.forEach((card) => {
+        const badge = card.getAttribute('data-promo-badge');
+        if (selected === 'Semua' || badge === selected) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+</script>

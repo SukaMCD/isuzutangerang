@@ -1,0 +1,308 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import Layout from '../layouts/Layout.astro';
+import { salesData, getWhatsAppLink } from '../data/sales';
+
+interface BrochureItem {
+  name: string;
+  group: 'Pick Up' | 'Elf Series' | 'Giga Series';
+  category: string;
+  file: string;
+  image: string;
+  specBadge: string;
+  desc: string;
+}
+
+function getPdfSizeLabel(publicPath: string): string {
+  try {
+    const absPath = path.join(process.cwd(), 'public', publicPath.replace(/^\//, ''));
+    const bytes = fs.statSync(absPath).size;
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  } catch {
+    return 'PDF';
+  }
+}
+
+const rawBrochures: BrochureItem[] = [
+  {
+    name: 'Isuzu Traga Euro 4',
+    group: 'Pick Up',
+    category: 'Pick Up & Box Niaga',
+    file: '/brosur/traga.pdf',
+    image: '/images/cars/grid/traga.png',
+    specBadge: '80 PS · GVW 2.950 kg',
+    desc: 'Spesifikasi lengkap Traga Pick Up FD dan Traga Box, dimensi bak, dan kapasitas angkut.'
+  },
+  {
+    name: 'Isuzu Elf NLR & NLR L',
+    group: 'Elf Series',
+    category: 'Truk Ringan 4 Roda',
+    file: '/brosur/elf-nlr.pdf',
+    image: '/images/cars/grid/elf-nlr.png',
+    specBadge: '120 PS · GVW 5.100 kg',
+    desc: 'Detail sasis, dimensi, rasio gigi 6-percepatan, dan kapasitas truk engkel 4 ban.'
+  },
+  {
+    name: 'Isuzu Elf NMR, NMR L & HD',
+    group: 'Elf Series',
+    category: 'Truk Ringan 6 Roda',
+    file: '/brosur/elf-nmr.pdf',
+    image: '/images/cars/grid/elf-nmr.png',
+    specBadge: '150 PS · GVW 8.250 kg',
+    desc: 'Spesifikasi truk double 6 ban NMR standar, Long, HD 5.8, dan HD 6.5.'
+  },
+  {
+    name: 'Isuzu Elf NPS 4x4',
+    group: 'Elf Series',
+    category: 'Truk 4x4 Off-Road',
+    file: '/brosur/elf-nps.pdf',
+    image: '/images/cars/grid/elf-nmr.png',
+    specBadge: '150 PS · Penggerak 4x4',
+    desc: 'Truk penggerak 4x4 dengan transmisi 5-speed untuk medan tambang, perkebunan, dan proyek.'
+  },
+  {
+    name: 'Isuzu Elf NQR B (Bus Chassis)',
+    group: 'Elf Series',
+    category: 'Bus & Microbus',
+    file: '/brosur/elf-nqr-bus.pdf',
+    image: '/images/cars/grid/elf-bus.png',
+    specBadge: '150 PS · GVW 8.000 kg',
+    desc: 'Sasis medium bus 6-speed untuk pariwisata, shuttle pabrik, dan angkutan penumpang.'
+  },
+  {
+    name: 'Isuzu Giga FRR',
+    group: 'Giga Series',
+    category: 'Medium Duty 4x2 (4-Cyl)',
+    file: '/brosur/giga-frr.pdf',
+    image: '/images/cars/grid/giga-fvr.png',
+    specBadge: '190 PS · GVW 10.000 kg',
+    desc: 'Spesifikasi Giga FRR Q untuk distribusi kargo menengah dan logistik perkotaan.'
+  },
+  {
+    name: 'Isuzu Giga FTR',
+    group: 'Giga Series',
+    category: 'Medium Duty 4x2 (4-Cyl)',
+    file: '/brosur/giga-ftr.pdf',
+    image: '/images/cars/grid/giga-fvr.png',
+    specBadge: '210 PS · GVW 14.000 kg',
+    desc: 'Detail varian FTR P, FTR S, dan FTR T untuk angkutan barang bervolume besar.'
+  },
+  {
+    name: 'Isuzu Giga FVR',
+    group: 'Giga Series',
+    category: 'Medium Duty 4x2 (6-Cyl)',
+    file: '/brosur/giga-fvr.pdf',
+    image: '/images/cars/grid/giga-fvr.png',
+    specBadge: '245 PS · GVW 16.000 kg',
+    desc: 'Spesifikasi Giga FVR 6-silinder untuk wingbox, bak besi, tangki, dan dump truck.'
+  },
+  {
+    name: 'Isuzu Giga FVM',
+    group: 'Giga Series',
+    category: 'Medium Duty 6x2 Rigid',
+    file: '/brosur/giga-fvm.pdf',
+    image: '/images/cars/grid/giga-fvm.png',
+    specBadge: '245–285 PS · GVW 26.000 kg',
+    desc: 'Spesifikasi tronton 6x2 FVM N, FVM U, dan FVM U HP untuk muatan berat antarkota.'
+  },
+  {
+    name: 'Isuzu Giga FVZ',
+    group: 'Giga Series',
+    category: 'Heavy Duty 6x4 Rigid',
+    file: '/brosur/giga-fvz.pdf',
+    image: '/images/cars/grid/giga-fvz.png',
+    specBadge: '285 PS · GVW 26.000 kg',
+    desc: 'Spesifikasi truk 6x4 (FVZ U HP, N HP, L HP MX) untuk dump truck, mixer, dan tambang.'
+  },
+  {
+    name: 'Isuzu Giga Tractor Head',
+    group: 'Giga Series',
+    category: 'Tractor Head 4x2 & 6x4',
+    file: '/brosur/giga-tractor-head.pdf',
+    image: '/images/cars/grid/giga-tractor-head.png',
+    specBadge: '245–350 PS · GCW s/d 46,1 Ton',
+    desc: 'Spesifikasi GVR J, GVZ K HP ABS, dan GXZ K ABS Tractor Head untuk kontainer & trailer.'
+  }
+];
+
+const brochures = rawBrochures.map((b) => ({
+  ...b,
+  size: getPdfSizeLabel(b.file)
+}));
+
+const groups = ['Semua', 'Pick Up', 'Elf Series', 'Giga Series'] as const;
+---
+
+<Layout
+  title="Brosur PDF Resmi Isuzu Euro 4 | TMS Isuzu Bitung"
+  description="Unduh brosur resmi PDF spesifikasi dimensi, mesin, dan kapasitas unit Isuzu Traga, Elf, hingga Giga."
+  currentPath="/brosur/"
+>
+  <section class="bg-off-white py-10 sm:py-14 border-b border-concrete">
+    <div class="max-w-360 mx-auto px-4 sm:px-6 space-y-8">
+      <!-- Header & Filter Bar -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 border-b border-concrete pb-6">
+        <div class="space-y-1.5">
+          <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-red">
+            Dokumen Teknis Resmi &middot; {salesData.dealerGroup}
+          </div>
+          <h1 class="font-display text-2xl sm:text-3xl font-black tracking-[-0.02em] text-anthracite">
+            Unduh Brosur Isuzu Euro 4
+          </h1>
+          <p class="text-[13px] text-[#64748B] max-w-2xl">
+            Pilih dan unduh brosur PDF resmi untuk melihat dimensi sasis, rasio gigi, aplikasi karoseri, dan spesifikasi teknis lengkap.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0" id="brosur-filter-bar">
+          {groups.map((grp, idx) => (
+            <button
+              type="button"
+              data-brosur-group={grp}
+              class={`brosur-filter-btn px-4 py-1.5 rounded-full text-[12px] font-bold transition-colors cursor-pointer border ${
+                idx === 0
+                  ? 'bg-anthracite text-white border-anthracite'
+                  : 'bg-white text-[#475569] border-concrete hover:border-anthracite hover:text-anthracite'
+              }`}
+            >
+              {grp === 'Semua' ? `Semua (${brochures.length})` : grp}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Brochure Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="brosur-grid">
+        {brochures.map((b) => (
+          <article
+            data-brosur-group={b.group}
+            class="brosur-card bg-white border border-concrete hover:border-anthracite/35 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-200 hover:shadow-lg"
+          >
+            <div>
+              <!-- Top Visual Header -->
+              <div class="bg-[#F8FAFC] border-b border-concrete px-5 pt-4 pb-3">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="text-[10.5px] font-black uppercase tracking-wider text-brand-red">
+                    {b.category}
+                  </span>
+                  <span class="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-[#475569] bg-white border border-concrete px-2.5 py-0.5 rounded-full">
+                    PDF &middot; {b.size}
+                  </span>
+                </div>
+
+                <div class="h-32 flex items-center justify-center">
+                  <img
+                    src={b.image}
+                    alt={b.name}
+                    class="max-h-full max-w-full object-contain"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+
+              <!-- Card Body -->
+              <div class="p-5 sm:p-6 space-y-2.5">
+                <div class="inline-block text-[11px] font-bold text-anthracite bg-off-white border border-concrete px-2.5 py-0.5 rounded-full">
+                  {b.specBadge}
+                </div>
+                <h2 class="font-display text-lg font-black text-anthracite leading-snug">
+                  {b.name}
+                </h2>
+                <p class="text-[13px] text-[#64748B] leading-relaxed">
+                  {b.desc}
+                </p>
+              </div>
+            </div>
+
+            <!-- Card Footer Actions -->
+            <div class="px-5 sm:px-6 py-4 bg-[#FAFAFB] border-t border-concrete flex items-center gap-2.5">
+              <a
+                href={b.file}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex-1 inline-flex items-center justify-center gap-2 bg-anthracite hover:bg-brand-red text-white text-[12.5px] font-bold py-2.5 px-4 rounded-full transition-colors"
+              >
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                <span>Unduh PDF</span>
+              </a>
+              <a
+                href={getWhatsAppLink(`Halo Pak ${salesData.name}, saya sudah lihat brosur ${b.name} dan mau tanya penawarannya.`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-4 py-2.5 rounded-full border border-concrete bg-white hover:border-anthracite text-anthracite text-[12.5px] font-bold transition-colors"
+              >
+                Tanya WA
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom Consultation Strip -->
+  <section class="bg-white py-12 sm:py-14">
+    <div class="max-w-360 mx-auto px-4 sm:px-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div class="space-y-1.5 max-w-2xl">
+        <div class="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-red">
+          Konsultasi Spesifikasi &amp; Karoseri
+        </div>
+        <h2 class="font-display text-2xl font-black text-anthracite">
+          Masih Bingung Menentukan Tipe Sasis yang Tepat?
+        </h2>
+        <p class="text-[13px] text-[#64748B] leading-relaxed">
+          Diskusikan rute pengiriman, tonase muatan, dan jenis karoseri Anda bersama {salesData.name} ({salesData.dealerGroup}).
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <a
+          href={getWhatsAppLink(`Halo Pak ${salesData.name}, saya butuh rekomendasi tipe unit Isuzu sesuai muatan usaha saya.`)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2.5 bg-[#25D366] hover:bg-[#1EB956] text-white text-[13.5px] font-bold px-6 py-3 rounded-full transition-colors"
+        >
+          <span>Chat WhatsApp {salesData.nickname}</span>
+        </a>
+        <a
+          href="/pricelist/"
+          class="inline-flex items-center gap-1.5 bg-off-white hover:bg-concrete/50 text-anthracite text-[13px] font-bold px-5 py-3 rounded-full border border-concrete transition-colors"
+        >
+          <span>Cek Daftar Harga OTR</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('.brosur-filter-btn');
+  const brosurCards = document.querySelectorAll<HTMLElement>('.brosur-card');
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.getAttribute('data-brosur-group');
+
+      filterBtns.forEach((b) => {
+        b.classList.remove('bg-anthracite', 'text-white', 'border-anthracite');
+        b.classList.add('bg-white', 'text-[#475569]', 'border-concrete');
+      });
+      btn.classList.add('bg-anthracite', 'text-white', 'border-anthracite');
+      btn.classList.remove('bg-white', 'text-[#475569]', 'border-concrete');
+
+      brosurCards.forEach((card) => {
+        const group = card.getAttribute('data-brosur-group');
+        if (selected === 'Semua' || group === selected) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+</script>

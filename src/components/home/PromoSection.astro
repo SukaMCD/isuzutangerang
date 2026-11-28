@@ -1,0 +1,154 @@
+---
+import { promoList } from '../../data/promos';
+import { salesData, getWhatsAppLink } from '../../data/sales';
+
+const initialPromo = promoList[0];
+const initialWa = getWhatsAppLink(`Halo Pak ${salesData.name}, saya tertarik dengan ${initialPromo.title}.`);
+---
+
+<section class="bg-white border-b border-concrete py-16 sm:py-20 lg:py-24">
+  <div class="max-w-360 mx-auto px-4 sm:px-6">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <div>
+        <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-red mb-1.5">Penawaran Aktif</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-black tracking-[-0.02em] text-anthracite">
+          Program Kredit dan Pengadaan Fleet
+        </h2>
+      </div>
+      <a
+        href="/promo/"
+        class="inline-flex items-center gap-2 text-[13.5px] font-bold text-anthracite hover:text-brand-red transition-colors w-fit"
+      >
+        <span>Lihat Semua Promo</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+      <!-- Left: Featured Promo Spotlight -->
+      <div class="lg:col-span-7 bg-[#0B111B] text-white rounded-3xl p-7 sm:p-10 flex flex-col justify-between gap-8">
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="promo-stage-badge" class="inline-block bg-brand-red text-white text-[10.5px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+              {initialPromo.badge}
+            </span>
+            <span id="promo-stage-period" class="text-[12px] text-[#94A3B8]">
+              {initialPromo.validPeriod}
+            </span>
+          </div>
+
+          <div>
+            <div id="promo-stage-target" class="text-[13px] font-semibold text-[#94A3B8]">
+              {initialPromo.targetCar}
+            </div>
+            <h3 id="promo-stage-title" class="font-display text-2xl sm:text-3xl font-black text-white mt-1 leading-tight">
+              {initialPromo.title}
+            </h3>
+          </div>
+
+          <p id="promo-stage-desc" class="text-[14.5px] text-[#CBD5E1] leading-relaxed max-w-xl">
+            {initialPromo.description}
+          </p>
+
+          <ul id="promo-stage-benefits" class="space-y-2 pt-2 border-t border-white/10 text-[13.5px] text-[#E2E8F0]">
+            {initialPromo.benefits.map((b) => (
+              <li class="flex items-start gap-2.5">
+                <span class="text-brand-red font-bold mt-0.5">&check;</span>
+                <span>{b}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/10">
+          <div>
+            <div class="text-[11px] uppercase tracking-wider text-[#94A3B8]">Highlight Program</div>
+            <div id="promo-stage-highlight" class="text-[16px] font-bold text-white mt-0.5">
+              {initialPromo.highlight}
+            </div>
+          </div>
+
+          <a
+            id="promo-stage-wa"
+            href={initialWa}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group inline-flex items-center gap-3 bg-brand-red hover:bg-white hover:text-anthracite text-white text-[13.5px] font-bold pl-5 pr-2 py-2 rounded-full transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+          >
+            <span>Ambil Promo Ini</span>
+            <span class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center group-hover:bg-anthracite group-hover:text-white transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Promo Selector List -->
+      <div class="lg:col-span-5 flex flex-col gap-3" id="promo-selector-list">
+        {promoList.map((p, idx) => (
+          <button
+            type="button"
+            data-promo-idx={idx}
+            class={`promo-select-btn text-left p-5 rounded-2xl border transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] cursor-pointer flex-1 flex flex-col justify-center ${
+              idx === 0
+                ? 'bg-[#F8FAFC] border-anthracite shadow-xs'
+                : 'bg-white border-concrete hover:border-anthracite/40 hover:bg-[#FAFAFB]'
+            }`}
+          >
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[10.5px] font-bold uppercase tracking-wider text-brand-red">{p.badge}</span>
+              <span class="text-[11px] font-semibold text-[#64748B]">{p.highlight}</span>
+            </div>
+            <div class="font-display text-[16px] font-black text-anthracite leading-snug">{p.title}</div>
+            <div class="text-[12px] text-[#64748B] mt-1">{p.targetCar}</div>
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ promoList, salesName: salesData.name, waNumber: salesData.whatsapp }}>
+  const btns = document.querySelectorAll('.promo-select-btn');
+  const badgeEl = document.getElementById('promo-stage-badge');
+  const periodEl = document.getElementById('promo-stage-period');
+  const targetEl = document.getElementById('promo-stage-target');
+  const titleEl = document.getElementById('promo-stage-title');
+  const descEl = document.getElementById('promo-stage-desc');
+  const benefitsEl = document.getElementById('promo-stage-benefits');
+  const highlightEl = document.getElementById('promo-stage-highlight');
+  const waEl = document.getElementById('promo-stage-wa');
+
+  btns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.getAttribute('data-promo-idx') || 0);
+      const promo = promoList[idx];
+      if (!promo) return;
+
+      btns.forEach((b) => {
+        b.classList.remove('bg-[#F8FAFC]', 'border-anthracite', 'shadow-xs');
+        b.classList.add('bg-white', 'border-concrete');
+      });
+      btn.classList.add('bg-[#F8FAFC]', 'border-anthracite', 'shadow-xs');
+      btn.classList.remove('bg-white', 'border-concrete');
+
+      if (badgeEl) badgeEl.textContent = promo.badge;
+      if (periodEl) periodEl.textContent = promo.validPeriod;
+      if (targetEl) targetEl.textContent = promo.targetCar;
+      if (titleEl) titleEl.textContent = promo.title;
+      if (descEl) descEl.textContent = promo.description;
+      if (highlightEl) highlightEl.textContent = promo.highlight;
+      if (benefitsEl) {
+        benefitsEl.innerHTML = promo.benefits
+          .map((b) => `<li class="flex items-start gap-2.5"><span class="text-brand-red font-bold mt-0.5">&check;</span><span>${b}</span></li>`)
+          .join('');
+      }
+      if (waEl) {
+        const msg = `Halo Pak ${salesName}, saya tertarik dengan ${promo.title}.`;
+        waEl.setAttribute('href', `https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`);
+      }
+    });
+  });
+</script>

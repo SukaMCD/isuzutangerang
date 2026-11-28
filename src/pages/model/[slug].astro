@@ -1,0 +1,252 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { carsData, type CarModel } from '../../data/cars';
+import { salesData, getWhatsAppLink } from '../../data/sales';
+
+export function getStaticPaths() {
+  return carsData.map((car) => ({
+    params: { slug: car.slug },
+    props: { car }
+  }));
+}
+
+interface Props {
+  car: CarModel;
+}
+
+const { car } = Astro.props;
+const waCar = getWhatsAppLink(`Halo Pak ${salesData.name}, saya ingin konsultasi harga dan simulasi kredit untuk ${car.name}.`);
+const otherCars = carsData.filter((c) => c.slug !== car.slug);
+---
+
+<Layout
+  title={`${car.name} Tangerang | Harga & Spesifikasi - TMS Isuzu Bitung`}
+  description={`${car.name}, ${car.tagline}. Konsultasi unit, karoseri, dan kredit resmi bersama ${salesData.name} (${salesData.dealerGroup}).`}
+  currentPath={`/model/${car.slug}/`}
+>
+  <!-- Top Product Overview -->
+  <section class="bg-white border-b border-concrete py-8 sm:py-12">
+    <div class="max-w-360 mx-auto px-4 sm:px-6 space-y-6">
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-[12px] font-semibold text-[#64748B]">
+        <a href="/model/" class="hover:text-brand-red transition-colors">Katalog Unit</a>
+        <span>/</span>
+        <span>{car.category}</span>
+        <span>/</span>
+        <span class="text-anthracite truncate">{car.name}</span>
+      </nav>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <!-- Left: Visual Stage + Quick Spec Pills -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="border border-concrete rounded-2xl bg-white p-6 sm:p-8 flex items-center justify-center min-h-72 sm:min-h-88">
+            <img
+              src={car.gridImage ?? car.image}
+              alt={car.name}
+              class="w-full max-w-md max-h-72 object-contain"
+            />
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="bg-off-white border border-concrete rounded-xl p-3">
+              <div class="text-[10.5px] font-bold uppercase tracking-wider text-[#64748B]">Tenaga</div>
+              <div class="text-[12.5px] font-black text-anthracite mt-0.5">{car.keySpecs.power}</div>
+            </div>
+            <div class="bg-off-white border border-concrete rounded-xl p-3">
+              <div class="text-[10.5px] font-bold uppercase tracking-wider text-[#64748B]">GVW / GCW</div>
+              <div class="text-[12.5px] font-black text-anthracite mt-0.5">{car.keySpecs.gvw}</div>
+            </div>
+            <div class="bg-off-white border border-concrete rounded-xl p-3">
+              <div class="text-[10.5px] font-bold uppercase tracking-wider text-[#64748B]">Transmisi</div>
+              <div class="text-[12.5px] font-black text-anthracite mt-0.5">{car.keySpecs.transmission}</div>
+            </div>
+            <div class="bg-off-white border border-concrete rounded-xl p-3">
+              <div class="text-[10.5px] font-bold uppercase tracking-wider text-[#64748B]">Konfigurasi</div>
+              <div class="text-[12.5px] font-black text-anthracite mt-0.5">{car.keySpecs.capacity}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Summary, Price & CTA -->
+        <div class="lg:col-span-6 space-y-5">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-block bg-brand-red text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full">
+                {car.category}
+              </span>
+              {car.badge && (
+                <span class="inline-block bg-off-white border border-concrete text-anthracite text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                  {car.badge}
+                </span>
+              )}
+            </div>
+            <h1 class="font-display text-3xl sm:text-4xl font-black text-anthracite tracking-[-0.02em] leading-tight">
+              {car.name}
+            </h1>
+            <p class="text-[14.5px] text-[#475569] leading-relaxed">{car.description}</p>
+          </div>
+
+          <!-- Price Box -->
+          <div class="p-5 bg-off-white border border-concrete rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">Harga Pricelist</div>
+              <div class="font-display text-2xl font-black text-anthracite mt-0.5">{car.startingPrice}</div>
+              {car.priceNote && <div class="text-[11.5px] text-[#64748B] mt-1">{car.priceNote}</div>}
+            </div>
+            <span class="self-start sm:self-center bg-white border border-concrete text-brand-red text-[11px] font-bold px-3 py-1 rounded-full shrink-0">
+              {car.cicilanStart}
+            </span>
+          </div>
+
+          <!-- Highlights -->
+          <div class="space-y-2.5">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-anthracite">Keunggulan Utama</div>
+            <ul class="space-y-2 text-[13.5px] text-[#334155]">
+              {car.highlights.map((h) => (
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-brand-red shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Actions -->
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a
+              href={waCar}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 bg-brand-red hover:bg-anthracite text-white text-[13px] font-bold px-6 py-3.5 rounded-full transition-colors"
+            >
+              <span>Minta Penawaran &amp; Simulasi Kredit WA</span>
+            </a>
+            {car.brochureUrl && (
+              <a
+                href={car.brochureUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 border border-concrete bg-white hover:border-anthracite text-anthracite text-[13px] font-bold px-6 py-3.5 rounded-full transition-colors"
+              >
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                <span>Unduh Brosur PDF</span>
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Specs & Variants -->
+  <section class="bg-off-white py-12 sm:py-14 border-b border-concrete">
+    <div class="max-w-360 mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left: Specs + Dealer Assurance -->
+      <div class="lg:col-span-5 space-y-5">
+        <div class="bg-white border border-concrete rounded-2xl p-6">
+          <h2 class="font-display text-lg font-black text-anthracite mb-4">Spesifikasi Ringkas</h2>
+          <div class="divide-y divide-concrete text-[13px]">
+            <div class="py-2.5 flex justify-between gap-4"><span class="text-[#64748B]">Kapasitas / Konfigurasi</span><span class="font-bold text-anthracite text-right">{car.keySpecs.capacity}</span></div>
+            <div class="py-2.5 flex justify-between gap-4"><span class="text-[#64748B]">Tipe Mesin</span><span class="font-bold text-anthracite text-right">{car.keySpecs.engine}</span></div>
+            <div class="py-2.5 flex justify-between gap-4"><span class="text-[#64748B]">Tenaga Maksimal</span><span class="font-bold text-anthracite text-right">{car.keySpecs.power}</span></div>
+            <div class="py-2.5 flex justify-between gap-4"><span class="text-[#64748B]">Transmisi</span><span class="font-bold text-anthracite text-right">{car.keySpecs.transmission}</span></div>
+            <div class="py-2.5 flex justify-between gap-4"><span class="text-[#64748B]">GVW / GCW</span><span class="font-bold text-anthracite text-right">{car.keySpecs.gvw}</span></div>
+            <div class="py-2.5 flex justify-between gap-4"><span class="text-[#64748B]">Bahan Bakar</span><span class="font-bold text-anthracite text-right">{car.keySpecs.fuelType}</span></div>
+          </div>
+        </div>
+
+        <div class="bg-white border border-concrete rounded-2xl p-6 space-y-2">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-brand-red">Jaminan Transaksi Resmi</div>
+          <p class="text-[12.5px] text-[#475569] leading-relaxed">
+            Pembelian unit di {salesData.dealerGroup} ({salesData.dealer}) didukung layanan servis, suku cadang, dan pembayaran aman langsung ke rekening resmi perusahaan <strong class="text-anthracite">{salesData.bankAccountHolder}</strong>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: Variants Table -->
+      <div class="lg:col-span-7 bg-white border border-concrete rounded-2xl p-6">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <h2 class="font-display text-lg font-black text-anthracite">Daftar Varian &amp; Harga</h2>
+          <span class="text-[11px] font-bold text-[#64748B]">{car.variants.length} Varian</span>
+        </div>
+
+        <div class="divide-y divide-concrete">
+          {car.variants.map((v) => (
+            <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="font-bold text-[14px] text-anthracite">{v.name}</div>
+                <div class="flex flex-wrap items-center gap-2 text-[11.5px] text-[#64748B] mt-0.5">
+                  <span>Transmisi {v.transmission}</span>
+                  {v.priceType && (
+                    <span class="bg-off-white border border-concrete text-[10px] font-bold px-2 py-0.5 rounded-full text-anthracite">
+                      {v.priceType}
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+                <span class="font-display text-[14.5px] font-black text-anthracite">{v.priceFormatted}</span>
+                <a
+                  href={getWhatsAppLink(`Halo Pak ${salesData.name}, saya ingin tanya penawaran ${car.name} varian ${v.name} (${v.priceFormatted}).`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 bg-off-white hover:bg-brand-red text-anthracite hover:text-white border border-concrete hover:border-brand-red text-[11.5px] font-bold px-3.5 py-1.5 rounded-full transition-colors"
+                >
+                  <span>Tanya WA</span>
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Other Units -->
+  <section class="bg-white py-12">
+    <div class="max-w-360 mx-auto px-4 sm:px-6 space-y-6">
+      <div class="flex items-center justify-between gap-4">
+        <h2 class="font-display text-xl font-black text-anthracite">Unit Isuzu Lainnya</h2>
+        <a href="/model/" class="inline-flex items-center gap-1 text-[12.5px] font-bold text-brand-red hover:underline">
+          <span>Lihat Semua Unit</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {otherCars.map((other) => (
+          <a
+            href={`/model/${other.slug}/`}
+            class="group bg-white border border-concrete hover:border-anthracite/35 rounded-2xl p-4 flex flex-col justify-between gap-3 transition-all hover:shadow-md"
+          >
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-[#64748B]">{other.category}</div>
+              <div class="h-28 flex items-center justify-center my-2">
+                <img
+                  src={other.gridImage ?? other.image}
+                  alt={other.name}
+                  class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300"
+                  loading="lazy"
+                />
+              </div>
+              <div class="font-display text-[15px] font-black text-anthracite group-hover:text-brand-red transition-colors leading-snug">
+                {other.name}
+              </div>
+              <div class="text-[12px] font-bold text-brand-red mt-1">{other.dpStart}</div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

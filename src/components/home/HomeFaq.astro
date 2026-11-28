@@ -1,0 +1,59 @@
+---
+import { salesData, getWhatsAppLink } from '../../data/sales';
+
+const waBase = getWhatsAppLink(`Halo Pak ${salesData.name}, saya ingin bertanya mengenai kredit dan unit Isuzu Tangerang.`);
+
+const faqs = [
+  {
+    q: 'Apakah melayani pembelian unit sekaligus karoseri?',
+    a: 'Ya. Kami melayani pengadaan unit sasis sekaligus pembuatan karoseri (Box Aluminium, Box Besi, Bak Kayu, Bak Besi, Wingbox, Dump Truck, Tangki, dan Microbus) beserta pengurusan dokumen SRUT.'
+  },
+  {
+    q: 'Apa saja syarat pengajuan kredit truk Isuzu?',
+    a: 'Untuk perorangan: KTP pemohon dan pasangan, KK, NPWP, bukti domisili atau usaha, serta mutasi rekening 3 bulan. Untuk perusahaan (PT/CV): Akta pendirian dan perubahan, NIB, NPWP perusahaan, KTP direksi, dan rekening koran.'
+  },
+  {
+    q: 'Area mana saja yang dilayani TMS Isuzu Bitung?',
+    a: 'Kami melayani konsultasi dan pengiriman unit untuk wilayah Kabupaten Tangerang, Kota Tangerang, Tangerang Selatan, Cikupa, Balaraja, Serang, Cilegon, serta Jabodetabek.'
+  },
+  {
+    q: 'Ke mana pembayaran Booking Fee, DP, atau pelunasan ditransfer?',
+    a: `Seluruh pembayaran resmi wajib ditransfer langsung ke rekening perusahaan: ${salesData.bankAccountHolder} (${salesData.bankName} ${salesData.bankBranch} No. Rek: ${salesData.bankAccountNumber}).`
+  }
+];
+---
+
+<section class="bg-off-white py-14 sm:py-16 border-b border-concrete">
+  <div class="max-w-360 mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+    <div class="lg:col-span-4 space-y-3">
+      <div class="text-[11px] font-bold uppercase tracking-wider text-brand-red">FAQ</div>
+      <h2 class="font-display text-2xl sm:text-3xl font-black tracking-tight text-anthracite">Pertanyaan Umum</h2>
+      <p class="text-[13.5px] text-[#475569] leading-relaxed">
+        Ada pertanyaan soal harga OTR Tangerang, spesifikasi karoseri, atau syarat kredit? Langsung hubungi via WhatsApp.
+      </p>
+      <div class="pt-2">
+        <a
+          href={waBase}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 bg-brand-red hover:bg-anthracite text-white text-[13px] font-bold px-6 py-3 rounded-full transition-colors"
+        >
+          <span>Tanya via WhatsApp</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="lg:col-span-8 space-y-3">
+      {faqs.map((faq) => (
+        <details class="group bg-white border border-concrete rounded-2xl open:border-anthracite/40 transition-colors [&_summary::-webkit-details-marker]:hidden">
+          <summary class="flex items-center justify-between cursor-pointer px-5 sm:px-6 py-4 text-[14.5px] font-bold text-anthracite group-open:text-brand-red transition-colors">
+            <span class="pr-2">{faq.q}</span>
+            <svg class="w-4 h-4 text-[#64748B] shrink-0 ml-2 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+          </summary>
+          <div class="px-5 sm:px-6 pb-5 text-[13.5px] text-[#475569] leading-relaxed border-t border-concrete pt-4">{faq.a}</div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

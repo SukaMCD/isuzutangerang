@@ -1,0 +1,301 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { salesData, getWhatsAppLink } from '../data/sales';
+
+interface PriceRow {
+  type: string;
+  price: string;
+}
+
+interface PriceGroup {
+  title: string;
+  priceLabel: 'ON THE ROAD' | 'OFF THE ROAD';
+  rows: PriceRow[];
+}
+
+const leftColumnGroups: PriceGroup[] = [
+  {
+    title: 'ISUZU ELF (N SERIES) - 4 RODA',
+    priceLabel: 'ON THE ROAD',
+    rows: [
+      { type: 'NLR', price: 'Rp 427.000.000' },
+      { type: 'NLR L', price: 'Rp 444.000.000' }
+    ]
+  },
+  {
+    title: 'ISUZU ELF (N SERIES) - 6 RODA',
+    priceLabel: 'ON THE ROAD',
+    rows: [
+      { type: 'NMR', price: 'Rp 503.000.000' },
+      { type: 'NMR L', price: 'Rp 514.000.000' },
+      { type: 'NMR HD 5.8', price: 'Rp 514.000.000' },
+      { type: 'NMR HD 6.5', price: 'Rp 524.000.000' },
+      { type: 'NPS 4X4 (OFF THE ROAD)', price: 'Rp 906.000.000' }
+    ]
+  },
+  {
+    title: 'ISUZU ELF (N SERIES) - BUS CHASSIS',
+    priceLabel: 'ON THE ROAD',
+    rows: [
+      { type: 'NLR B', price: 'Rp 430.000.000' },
+      { type: 'NLR B L', price: 'Rp 444.000.000' },
+      { type: 'NQR B', price: 'Rp 518.000.000' }
+    ]
+  },
+  {
+    title: 'ISUZU ELF (N SERIES) MICROBUS READY',
+    priceLabel: 'ON THE ROAD',
+    rows: [
+      { type: 'NLR B MICROBUS AC (16 SEAT)', price: 'Rp 596.000.000' },
+      { type: 'NLR B L MICROBUS AC (20 SEAT)', price: 'Rp 643.000.000' }
+    ]
+  },
+  {
+    title: 'ISUZU PICK UP TRAGA',
+    priceLabel: 'ON THE ROAD',
+    rows: [
+      { type: 'TRAGA PICK UP (FD)', price: 'Rp 291.000.000' },
+      { type: 'TRAGA PICK UP (FD) BLACK PREMIUM', price: 'Rp 293.000.000' },
+      { type: 'TRAGA PICK UP (FD) AC', price: 'Rp 300.000.000' },
+      { type: 'TRAGA PICK UP (FD) BLACK PREMIUM AC', price: 'Rp 302.000.000' },
+      { type: 'TRAGA BOX SEMI ALUMUNIUM', price: 'Rp 333.000.000' },
+      { type: 'TRAGA BUS', price: 'Rp 500.000.000' },
+      { type: 'TRAGA CHASSIS B', price: 'Rp 295.000.000' },
+      { type: 'TRAGA CHASSIS', price: 'Rp 290.000.000' }
+    ]
+  }
+];
+
+const rightColumnGroups: PriceGroup[] = [
+  {
+    title: 'ISUZU GIGA (4x2) RIGID - 4 CYLINDER',
+    priceLabel: 'OFF THE ROAD',
+    rows: [
+      { type: 'FRR Q', price: 'Rp 638.000.000' },
+      { type: 'FTR P', price: 'Rp 710.000.000' },
+      { type: 'FTR S', price: 'Rp 714.000.000' },
+      { type: 'FTR T', price: 'Rp 722.000.000' }
+    ]
+  },
+  {
+    title: 'ISUZU GIGA (4x2) RIGID - 6 CYLINDER',
+    priceLabel: 'OFF THE ROAD',
+    rows: [
+      { type: 'FVR L D', price: 'Rp 791.000.000' },
+      { type: 'FVR P', price: 'Rp 797.000.000' },
+      { type: 'FVR S', price: 'Rp 807.000.000' },
+      { type: 'FVR Q', price: 'Rp 802.000.000' },
+      { type: 'FVR U', price: 'Rp 816.000.000' }
+    ]
+  },
+  {
+    title: 'ISUZU GIGA (4x2) T/H',
+    priceLabel: 'OFF THE ROAD',
+    rows: [
+      { type: 'GVR J', price: 'Rp 831.000.000' },
+      { type: 'GCR J HP ABS', price: 'Rp 904.000.000' }
+    ]
+  },
+  {
+    title: 'ISUZU GIGA (6x2) RIGID',
+    priceLabel: 'OFF THE ROAD',
+    rows: [
+      { type: 'FVM N', price: 'Rp 938.000.000' },
+      { type: 'FVM U', price: 'Rp 950.000.000' },
+      { type: 'FVM U HP', price: 'Rp 1.003.000.000' },
+      { type: 'FVM N HP ABS', price: 'Rp 1.019.000.000' }
+    ]
+  },
+  {
+    title: 'ISUZU GIGA (6x4) RIGID - 6 CYLINDER',
+    priceLabel: 'OFF THE ROAD',
+    rows: [
+      { type: 'FVZ N HP', price: 'Rp 1.177.000.000' },
+      { type: 'FVZ L HP MX', price: 'Rp 1.172.000.000' },
+      { type: 'FVZ U HP', price: 'Rp 1.198.000.000' }
+    ]
+  },
+  {
+    title: 'ISUZU GIGA (6x4) T/H',
+    priceLabel: 'OFF THE ROAD',
+    rows: [
+      { type: 'GVZ K HP ABS', price: 'Rp 1.195.000.000' },
+      { type: 'GXZ K ABS', price: 'Rp 1.352.000.000' }
+    ]
+  }
+];
+---
+
+<Layout
+  title="Pricelist Isuzu Euro 4 2026 | Daftar Harga Resmi - TMS Isuzu Bitung"
+  description="Daftar harga resmi Isuzu Euro 4 2026 (Traga, Elf N-Series, Microbus, dan Giga). Promo DP 0%, hubungi Adi Pratama 0812-533-666-07."
+  currentPath="/pricelist/"
+>
+  <section class="bg-off-white py-10 sm:py-14 border-b border-concrete">
+    <div class="max-w-360 mx-auto px-4 sm:px-6 space-y-8">
+      <!-- Header & Filter Bar -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 border-b border-concrete pb-6">
+        <div class="space-y-1.5">
+          <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-red">
+            Update 01 Agustus 2026 &middot; {salesData.dealerGroup}
+          </div>
+          <h1 class="font-display text-2xl sm:text-3xl font-black tracking-[-0.02em] text-anthracite">
+            Pricelist Isuzu Euro 4 2026
+          </h1>
+          <p class="text-[13px] text-[#64748B] max-w-2xl">
+            Daftar harga resmi N-Series &amp; Traga (On The Road BBN Chassis Plat Putih) serta Isuzu Giga (Off The Road). Tersedia program <strong class="text-anthracite">Promo DP 0%</strong>.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0" id="pricelist-filter-bar">
+          {[
+            { id: 'all', label: 'Semua' },
+            { id: 'traga', label: 'Traga' },
+            { id: 'elf', label: 'Elf N-Series' },
+            { id: 'giga', label: 'Giga Series' }
+          ].map((tab, idx) => (
+            <button
+              type="button"
+              data-price-filter={tab.id}
+              class={`price-filter-btn px-4 py-1.5 rounded-full text-[12px] font-bold transition-colors cursor-pointer border ${
+                idx === 0
+                  ? 'bg-anthracite text-white border-anthracite'
+                  : 'bg-white text-[#475569] border-concrete hover:border-anthracite hover:text-anthracite'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+          <a
+            href={getWhatsAppLink(`Halo Pak ${salesData.name}, saya mau tanya diskon OTR dan Promo DP 0% untuk pricelist Isuzu 2026.`)}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 bg-brand-red hover:bg-anthracite text-white text-[12px] font-bold px-4 py-1.5 rounded-full transition-colors"
+          >
+            <span>Tanya Diskon &amp; Promo DP 0%</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Price Tables -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start" id="pricelist-columns">
+        <div class="space-y-6" id="pricelist-col-left">
+          {leftColumnGroups.map((group) => (
+            <div
+              data-price-series={group.title.includes('TRAGA') ? 'traga' : 'elf'}
+              class="price-group-card bg-white border border-concrete rounded-2xl overflow-hidden"
+            >
+              <div class="px-5 py-3.5 bg-[#FAFAFA] border-b border-concrete flex items-center justify-between gap-2">
+                <h2 class="font-display text-[14px] font-black text-brand-red tracking-wide">{group.title}</h2>
+                <span class="text-[10.5px] font-bold uppercase tracking-wider text-[#64748B] shrink-0">{group.priceLabel}</span>
+              </div>
+              <div class="divide-y divide-concrete">
+                {group.rows.map((row, idx) => (
+                  <div class="px-5 py-3 flex items-center justify-between gap-4 text-[13px] hover:bg-[#F8FAFC] transition-colors">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <span class="text-[11px] font-mono text-[#94A3B8] w-4 shrink-0">{idx + 1}.</span>
+                      <span class="font-bold text-anthracite">{row.type}</span>
+                    </div>
+                    <a
+                      href={getWhatsAppLink(`Halo Pak ${salesData.name}, saya tertarik dengan ${group.title} tipe ${row.type} (${row.price}).`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-bold text-anthracite hover:text-brand-red shrink-0 transition-colors"
+                    >
+                      {row.price}
+                    </a>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="space-y-6" id="pricelist-col-right">
+          {rightColumnGroups.map((group) => (
+            <div
+              data-price-series="giga"
+              class="price-group-card bg-white border border-concrete rounded-2xl overflow-hidden"
+            >
+              <div class="px-5 py-3.5 bg-[#FAFAFA] border-b border-concrete flex items-center justify-between gap-2">
+                <h2 class="font-display text-[14px] font-black text-brand-red tracking-wide">{group.title}</h2>
+                <span class="text-[10.5px] font-bold uppercase tracking-wider text-[#64748B] shrink-0">{group.priceLabel}</span>
+              </div>
+              <div class="divide-y divide-concrete">
+                {group.rows.map((row, idx) => (
+                  <div class="px-5 py-3 flex items-center justify-between gap-4 text-[13px] hover:bg-[#F8FAFC] transition-colors">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <span class="text-[11px] font-mono text-[#94A3B8] w-4 shrink-0">{idx + 1}.</span>
+                      <span class="font-bold text-anthracite">{row.type}</span>
+                    </div>
+                    <a
+                      href={getWhatsAppLink(`Halo Pak ${salesData.name}, saya tertarik dengan ${group.title} tipe ${row.type} (${row.price}).`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-bold text-anthracite hover:text-brand-red shrink-0 transition-colors"
+                    >
+                      {row.price}
+                    </a>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="bg-white border border-concrete rounded-2xl p-6 text-[13px] text-[#475569] space-y-1.5">
+        <div class="font-bold text-anthracite uppercase tracking-wider text-[11.5px] mb-2">Keterangan</div>
+        <p>&bull; Harga tidak mengikat, sewaktu-waktu dapat berubah tanpa pemberitahuan terlebih dahulu.</p>
+        <p>&bull; Harga N-Series &amp; TRAGA di atas adalah dalam kondisi BBN Chassis Plat Putih (On The Road DKI Jakarta).</p>
+        <p>&bull; Harga GIGA adalah Harga Off The Road.</p>
+        <p>&bull; Untuk Model ELF NPS 4x4 yang ditampilkan adalah harga Off The Road &amp; pemesanan dilakukan secara Pre-Order.</p>
+        <p>&bull; Harga di-update: <strong>01 Agustus 2026</strong>.</p>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('.price-filter-btn');
+  const groupCards = document.querySelectorAll<HTMLElement>('.price-group-card');
+  const colLeft = document.getElementById('pricelist-col-left');
+  const colRight = document.getElementById('pricelist-col-right');
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.getAttribute('data-price-filter');
+
+      filterBtns.forEach((b) => {
+        b.classList.remove('bg-anthracite', 'text-white', 'border-anthracite');
+        b.classList.add('bg-white', 'text-[#475569]', 'border-concrete');
+      });
+      btn.classList.add('bg-anthracite', 'text-white', 'border-anthracite');
+      btn.classList.remove('bg-white', 'text-[#475569]', 'border-concrete');
+
+      groupCards.forEach((card) => {
+        const series = card.getAttribute('data-price-series');
+        if (selected === 'all' || series === selected) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      if (colLeft && colRight) {
+        if (selected === 'giga') {
+          colLeft.classList.add('hidden');
+          colRight.classList.remove('hidden');
+          colRight.classList.add('lg:col-span-2');
+        } else if (selected === 'traga' || selected === 'elf') {
+          colRight.classList.add('hidden');
+          colLeft.classList.remove('hidden');
+          colLeft.classList.add('lg:col-span-2');
+        } else {
+          colLeft.classList.remove('hidden', 'lg:col-span-2');
+          colRight.classList.remove('hidden', 'lg:col-span-2');
+        }
+      }
+    });
+  });
+</script>

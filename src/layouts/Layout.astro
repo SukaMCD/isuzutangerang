@@ -1,0 +1,130 @@
+---
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloating from '../components/WhatsAppFloating.astro';
+import { salesData } from '../data/sales';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  currentPath?: string;
+  hideNav?: boolean;
+  hideFooter?: boolean;
+  schema?: Record<string, any>;
+}
+
+const {
+  title = 'Isuzu Tangerang | TMS Isuzu Bitung, Promo & Kredit Truk Isuzu - Adi Pratama',
+  description = 'Sales Consultant TMS Isuzu Bitung Tangerang (PT. Karabha Perkasa). Konsultasi harga OTR, promo kredit, dan karoseri Isuzu Traga, Elf, Giga, dan MU-X bersama Adi Pratama.',
+  currentPath = '/',
+  hideNav = false,
+  hideFooter = false,
+  schema
+} = Astro.props;
+
+const siteUrl = Astro.site ? Astro.site.origin : 'https://isuzutangerang.id';
+const canonicalURL = new URL(Astro.url.pathname, siteUrl).href;
+
+const defaultSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'AutoDealer',
+      '@id': `${siteUrl}/#dealer`,
+      name: `${salesData.dealerGroup} (${salesData.dealer}) - ${salesData.name}`,
+      legalName: salesData.dealer,
+      url: siteUrl,
+      logo: `${siteUrl}/images/logo/isuzu-logo-tagline.webp`,
+      description,
+      telephone: salesData.phone,
+      email: salesData.email,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Jl. Raya Serang Km 11,5, Kel. Bitung Jaya',
+        addressLocality: 'Cikupa, Kab. Tangerang',
+        addressRegion: 'Banten',
+        addressCountry: 'ID'
+      },
+      openingHoursSpecification: [
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+          opens: '08:00',
+          closes: '21:00'
+        }
+      ],
+      areaServed: [
+        { '@type': 'City', name: 'Tangerang' },
+        { '@type': 'City', name: 'Kabupaten Tangerang' },
+        { '@type': 'City', name: 'Tangerang Selatan' },
+        { '@type': 'City', name: 'Serang' },
+        { '@type': 'AdministrativeArea', name: 'Jabodetabek' }
+      ]
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      url: siteUrl,
+      name: 'Isuzu Tangerang (TMS Isuzu Bitung)',
+      description,
+      publisher: { '@id': `${siteUrl}/#dealer` },
+      inLanguage: 'id-ID'
+    }
+  ]
+};
+---
+
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="preload" as="image" href="/images/logo/isuzu-logo-nav.webp" type="image/webp" />
+    <link rel="canonical" href={canonicalURL} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content={`${salesData.name} - ${salesData.dealerGroup} (${salesData.dealer})`} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Isuzu Tangerang (TMS Isuzu Bitung)" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(schema || defaultSchema)} />
+  </head>
+  <body class="bg-white text-anthracite antialiased selection:bg-brand-red selection:text-white">
+    {!hideNav && <Navbar currentPath={currentPath} />}
+    <main>
+      <slot />
+    </main>
+    {!hideFooter && <Footer />}
+    <WhatsAppFloating />
+    <script>
+      document.addEventListener('dragstart', (e) => {
+        const target = e.target;
+        if (
+          target instanceof HTMLImageElement ||
+          (target instanceof HTMLElement && target.closest('a')?.querySelector('img'))
+        ) {
+          e.preventDefault();
+        }
+      });
+    </script>
+  </body>
+</html>

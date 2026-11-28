@@ -1,0 +1,157 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { newsList } from '../../data/news';
+import { salesData, getWhatsAppLink } from '../../data/sales';
+
+const categories = ['Semua', ...new Set(newsList.map((item) => item.category))];
+---
+
+<Layout
+  title="Berita & Tips Truk Isuzu Tangerang | TMS Isuzu Bitung"
+  description="Artikel panduan karoseri, perawatan mesin common rail Euro 4, dan tips kredit truk niaga Isuzu di Tangerang."
+  currentPath="/berita/"
+>
+  <section class="bg-off-white py-10 sm:py-14 border-b border-concrete">
+    <div class="max-w-360 mx-auto px-4 sm:px-6 space-y-8">
+      <!-- Header & Filter Bar -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 border-b border-concrete pb-6">
+        <div class="space-y-1.5">
+          <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-red">
+            Edukasi &amp; Informasi &middot; {salesData.dealerGroup}
+          </div>
+          <h1 class="font-display text-2xl sm:text-3xl font-black tracking-[-0.02em] text-anthracite">
+            Berita &amp; Tips Bisnis Niaga
+          </h1>
+          <p class="text-[13px] text-[#64748B] max-w-2xl">
+            Panduan memilih karoseri, perawatan mesin diesel Common Rail Euro 4, serta informasi pembiayaan kendaraan niaga Isuzu.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0" id="berita-filter-bar">
+          {categories.map((cat, idx) => (
+            <button
+              type="button"
+              data-news-cat={cat}
+              class={`berita-filter-btn px-4 py-1.5 rounded-full text-[12px] font-bold transition-colors cursor-pointer border ${
+                idx === 0
+                  ? 'bg-anthracite text-white border-anthracite'
+                  : 'bg-white text-[#475569] border-concrete hover:border-anthracite hover:text-anthracite'
+              }`}
+            >
+              {cat === 'Semua' ? `Semua (${newsList.length})` : cat}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Articles Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="berita-grid">
+        {newsList.map((item) => (
+          <a
+            href={`/berita/${item.slug}/`}
+            data-news-cat={item.category}
+            class="berita-card group bg-white border border-concrete hover:border-anthracite/35 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-200 hover:shadow-lg"
+          >
+            <div>
+              <div class="relative h-48 bg-[#F8FAFC] border-b border-concrete overflow-hidden">
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  loading="lazy"
+                />
+                <span class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-xs text-brand-red text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full border border-concrete">
+                  {item.category}
+                </span>
+              </div>
+
+              <div class="p-5 sm:p-6 space-y-2.5">
+                <div class="flex items-center gap-2 text-[11px] font-semibold text-[#64748B]">
+                  <span>{item.date}</span>
+                  <span>&bull;</span>
+                  <span>{item.readTime}</span>
+                </div>
+                <h2 class="font-display text-[18px] font-black text-anthracite group-hover:text-brand-red leading-snug transition-colors">
+                  {item.title}
+                </h2>
+                <p class="text-[13px] text-[#64748B] leading-relaxed">
+                  {item.excerpt}
+                </p>
+              </div>
+            </div>
+
+            <div class="px-5 sm:px-6 py-4 bg-[#FAFAFB] border-t border-concrete inline-flex items-center justify-between text-[12.5px] font-bold text-anthracite group-hover:text-brand-red transition-colors">
+              <span>Baca Selengkapnya</span>
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom Consultation Strip -->
+  <section class="bg-white py-12 sm:py-14">
+    <div class="max-w-360 mx-auto px-4 sm:px-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div class="space-y-1.5 max-w-2xl">
+        <div class="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-red">
+          Konsultasi Langsung Dealer
+        </div>
+        <h2 class="font-display text-2xl font-black text-anthracite">
+          Ada Pertanyaan Soal Karoseri, Servis, atau Syarat Kredit?
+        </h2>
+        <p class="text-[13px] text-[#64748B] leading-relaxed">
+          Hubungi {salesData.name} ({salesData.dealerGroup}) untuk konsultasi kebutuhan armada, hitungan DP ringan, dan pengecekan berkas kredit.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <a
+          href={getWhatsAppLink(`Halo Pak ${salesData.name}, saya ingin konsultasi mengenai unit dan kredit truk Isuzu.`)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2.5 bg-[#25D366] hover:bg-[#1EB956] text-white text-[13.5px] font-bold px-6 py-3 rounded-full transition-colors"
+        >
+          <span>Chat WhatsApp {salesData.nickname}</span>
+        </a>
+        <a
+          href="/promo/"
+          class="inline-flex items-center gap-1.5 bg-off-white hover:bg-concrete/50 text-anthracite text-[13px] font-bold px-5 py-3 rounded-full border border-concrete transition-colors"
+        >
+          <span>Lihat Promo Terbaru</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('.berita-filter-btn');
+  const newsCards = document.querySelectorAll<HTMLElement>('.berita-card');
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.getAttribute('data-news-cat');
+
+      filterBtns.forEach((b) => {
+        b.classList.remove('bg-anthracite', 'text-white', 'border-anthracite');
+        b.classList.add('bg-white', 'text-[#475569]', 'border-concrete');
+      });
+      btn.classList.add('bg-anthracite', 'text-white', 'border-anthracite');
+      btn.classList.remove('bg-white', 'text-[#475569]', 'border-concrete');
+
+      newsCards.forEach((card) => {
+        const cat = card.getAttribute('data-news-cat');
+        if (selected === 'Semua' || cat === selected) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+</script>

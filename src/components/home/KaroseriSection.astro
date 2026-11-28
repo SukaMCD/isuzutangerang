@@ -1,0 +1,97 @@
+---
+import { salesData, getWhatsAppLink } from '../../data/sales';
+
+const karoseriList = [
+  {
+    name: 'Box Aluminium, Besi & Refrigerated Box',
+    units: ['Traga', 'Elf NLR', 'Elf NMR', 'Giga FRR / FTR / FVR / FVM'],
+    desc: 'Aplikasi Box Full/Semi Aluminium, Box Besi, hingga Refrigerated Box untuk distribusi ritel, makanan beku, dan logistik.'
+  },
+  {
+    name: 'Bak Terbuka, Bak Kayu & Bak Besi',
+    units: ['Traga', 'Elf NLR', 'Elf NMR', 'Giga FTR / FVR / FVM'],
+    desc: 'Aplikasi Bak Besi, Bak Kayu, Bak Terbuka, hingga Angkutan Motor untuk material bangunan, hasil bumi, dan logistik kendaraan.'
+  },
+  {
+    name: 'Wing Box & Flat Bed (Rigid / Trailer)',
+    units: ['Elf NMR', 'Giga FRR / FTR / FVR / FVM / FVZ', 'Giga Tractor Head'],
+    desc: 'Bongkar muat cepat dari sisi samping dengan forklift maupun pengangkutan kontainer dan kargo industri berat.'
+  },
+  {
+    name: 'Dump Truck, Tangki & Mixer',
+    units: ['Elf NMR', 'Giga FVR / FVM', 'Giga FVZ', 'Giga Tractor Head'],
+    desc: 'Aplikasi Dump, Tangki (termasuk Tangki Trailer), dan Mixer untuk konstruksi, pertambangan, serta distribusi cairan industri.'
+  },
+  {
+    name: 'Medium Bus & Microbus',
+    units: ['Elf NLR B', 'Elf NLR B L', 'Elf NQR B'],
+    desc: 'Aplikasi angkutan penumpang, shuttle karyawan kawasan industri, travel antarkota, dan armada pariwisata.'
+  }
+];
+
+const waKaroseri = getWhatsAppLink(`Halo Pak ${salesData.name}, saya ingin konsultasi spesifikasi sasis dan karoseri Isuzu.`);
+---
+
+<section id="karoseri" class="bg-white border-b border-concrete py-16 sm:py-20 lg:py-24 scroll-mt-16">
+  <div class="max-w-360 mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+    <div class="lg:col-span-5 space-y-5 lg:sticky lg:top-24">
+      <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-red">Karoseri &amp; SRUT</div>
+      <h2 class="font-display text-3xl sm:text-4xl font-black tracking-[-0.02em] text-anthracite leading-[1.1]">
+        Pengadaan Sasis Sekaligus Karoseri Siap Pakai
+      </h2>
+      <p class="text-[14.5px] text-[#475569] leading-relaxed">
+        Setiap jenis usaha membutuhkan spesifikasi bak atau box yang berbeda. Kami bantu menentukan sasis, ukuran karoseri, hingga kelengkapan dokumen SRUT agar armada bisa langsung jalan.
+      </p>
+
+      <div class="pt-2">
+        <a
+          href={waKaroseri}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group inline-flex items-center gap-3 bg-anthracite hover:bg-brand-red text-white text-[13.5px] font-bold pl-5 pr-2 py-2 rounded-full transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+        >
+          <span>Konsultasi Karoseri</span>
+          <span class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7 divide-y divide-concrete border-y border-concrete">
+      {karoseriList.map((k) => (
+        <a
+          href={getWhatsAppLink(`Halo Pak ${salesData.name}, saya ingin konsultasi unit Isuzu dengan karoseri ${k.name}.`)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group py-5 px-3 -mx-3 rounded-xl hover:bg-[#F8FAFC] flex items-center justify-between gap-4 transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]"
+        >
+          <div class="space-y-2 max-w-xl">
+            <h3 class="font-display text-[18px] font-black text-anthracite group-hover:text-brand-red transition-colors">
+              {k.name}
+            </h3>
+            <p class="text-[13.5px] text-[#475569] leading-relaxed">{k.desc}</p>
+            <div class="flex flex-wrap gap-1.5 pt-0.5">
+              {k.units.map((u) => (
+                <span class="text-[11px] font-semibold text-[#475569] bg-[#F1F5F9] group-hover:bg-white ring-1 ring-black/5 px-2.5 py-0.5 rounded-full transition-colors">
+                  {u}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <span
+            class="w-10 h-10 rounded-full ring-1 ring-black/10 bg-white group-hover:bg-brand-red group-hover:text-white group-hover:ring-brand-red text-anthracite flex items-center justify-center shrink-0 transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105"
+            aria-hidden="true"
+          >
+            <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+            </svg>
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

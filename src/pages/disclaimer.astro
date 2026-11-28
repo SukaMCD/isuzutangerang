@@ -1,0 +1,45 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { salesData } from '../data/sales';
+---
+
+<Layout
+  title="Disclaimer & Informasi Pembayaran Resmi | Isuzu Tangerang"
+  description={`Informasi resmi pembayaran ke rekening ${salesData.bankAccountHolder} dan disclaimer website sales konsultan ${salesData.dealerGroup}.`}
+  currentPath="/disclaimer/"
+>
+  <section class="bg-white py-12 sm:py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 space-y-6">
+      <div class="border-b border-concrete pb-4">
+        <span class="text-[10px] font-black uppercase tracking-widest text-brand-red">Legal &amp; Transaksi Aman</span>
+        <h1 class="text-2xl sm:text-3xl font-black text-anthracite mt-1">Disclaimer &amp; Informasi Pembayaran Resmi</h1>
+      </div>
+
+      <div class="space-y-4 text-[14px] text-[#374151] leading-relaxed">
+        <p>
+          Website ini dikelola secara independen oleh <strong>{salesData.name}</strong> ({salesData.role}) di <strong>{salesData.dealerGroup} ({salesData.dealer})</strong> sebagai media informasi katalog, promo, dan konsultasi pembelian kendaraan Isuzu wilayah Tangerang dan sekitarnya.
+        </p>
+
+        <div class="p-5 bg-off-white border-l-4 border-brand-red space-y-1.5">
+          <div class="font-black text-anthracite text-[15px]">Rekening Pembayaran Resmi Perusahaan</div>
+          <p class="text-[13.5px]">
+            Seluruh pembayaran Booking Fee, Uang Muka (DP), maupun Pelunasan kendaraan <strong>wajib ditransfer langsung</strong> ke rekening resmi perusahaan:
+          </p>
+          <p class="font-bold text-anthracite">
+            {salesData.bankAccountHolder}<br />
+            {salesData.bankName} {salesData.bankBranch}, No. Rek: {salesData.bankAccountNumber}
+          </p>
+        </div>
+
+        <p>
+          Kami tidak pernah meminta transfer ke rekening pribadi. Harga OTR, spesifikasi, dan program promo dapat berubah sewaktu-waktu mengikuti kebijakan dealer dan leasing rekanan.
+        </p>
+
+        <div class="pt-4 border-t border-concrete text-[13px] text-[#686D71]">
+          <strong>Alamat Dealer:</strong> {salesData.address}<br />
+          <strong>Website Grup Resmi:</strong> <a href={salesData.websiteGroup} target="_blank" rel="noopener noreferrer" class="text-brand-red underline">www.tmsisuzu.co.id</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

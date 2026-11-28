@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { salesData } from '../data/sales';
+---
+
+<Layout
+  title="Syarat & Ketentuan | Isuzu Tangerang"
+  description={`Syarat dan ketentuan informasi harga, promo, dan transaksi pembelian unit Isuzu di ${salesData.dealerGroup}.`}
+  currentPath="/syarat-ketentuan/"
+>
+  <section class="bg-white py-12 sm:py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 space-y-5">
+      <div class="border-b border-concrete pb-4">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-brand-red">Legal</span>
+        <h1 class="font-display text-2xl sm:text-3xl font-black text-anthracite mt-1">Syarat &amp; Ketentuan</h1>
+      </div>
+      <div class="space-y-4 text-[14px] text-[#334155] leading-relaxed">
+        <p>
+          1. Informasi harga OTR, simulasi kredit, dan ketersediaan unit di website ini bersifat informatif dan dapat berubah sewaktu-waktu mengikuti kebijakan dealer <strong>{salesData.dealer}</strong> serta pihak leasing rekanan.
+        </p>
+        <p>
+          2. Pengajuan kredit perorangan maupun perusahaan (PT/CV) mengikuti ketentuan verifikasi dan persetujuan dari lembaga pembiayaan terkait.
+        </p>
+        <p>
+          3. Seluruh transaksi pembayaran resmi (Booking Fee, DP, dan Pelunasan) hanya sah apabila ditransfer langsung ke rekening resmi perusahaan <strong>{salesData.bankAccountHolder} ({salesData.bankName} {salesData.bankBranch} No. Rek: {salesData.bankAccountNumber})</strong>.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>

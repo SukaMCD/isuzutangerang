@@ -1,0 +1,64 @@
+---
+import { carsData } from '../../data/cars';
+import { salesData, getWhatsAppLink } from '../../data/sales';
+
+const featured = carsData.find(c => c.slug === 'isuzu-elf-nmr') || carsData[0];
+const waFeatured = getWhatsAppLink(`Halo Pak ${salesData.name}, saya tertarik dengan ${featured.name}. Bisa minta simulasi kredit dan daftar harganya?`);
+---
+
+<section class="bg-white border-b border-concrete">
+  <div class="max-w-360 mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-2">
+      <div class="p-6 sm:p-10 lg:p-12 border-b lg:border-b-0 lg:border-r border-concrete flex flex-col items-center justify-center bg-[#FAFAFA] relative">
+        <span class="absolute top-5 left-5 bg-brand-red text-white text-[10px] font-black uppercase tracking-[0.15em] px-3 py-1">
+          Unit Unggulan Niaga
+        </span>
+        <img src={featured.image} alt={featured.name} class="w-full max-w-md h-64 sm:h-72 object-contain" loading="lazy" />
+      </div>
+
+      <div class="p-6 sm:p-10 lg:p-12 flex flex-col justify-between space-y-6">
+        <div>
+          <div class="text-[10px] font-black uppercase tracking-[0.18em] text-brand-red mb-1.5">{featured.category}</div>
+          <h2 class="text-2xl sm:text-3xl font-black text-anthracite tracking-tight">{featured.name}</h2>
+          <p class="text-[13.5px] text-[#686D71] leading-relaxed mt-2">{featured.description}</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 border-y border-concrete py-5">
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-[#686D71]">Mesin</div>
+            <div class="text-[13px] font-bold text-anthracite mt-0.5">{featured.keySpecs.engine}</div>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-[#686D71]">Tenaga Maks</div>
+            <div class="text-[13px] font-bold text-anthracite mt-0.5">{featured.keySpecs.power}</div>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-[#686D71]">Transmisi</div>
+            <div class="text-[13px] font-bold text-anthracite mt-0.5">{featured.keySpecs.transmission}</div>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-[#686D71]">GVW</div>
+            <div class="text-[13px] font-bold text-anthracite mt-0.5">{featured.keySpecs.gvw}</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a
+            href={`/model/${featured.slug}/`}
+            class="inline-flex items-center justify-center bg-anthracite hover:bg-black text-white text-[13px] font-bold px-6 py-3 transition-colors"
+          >
+            Lihat Spesifikasi &amp; Varian
+          </a>
+          <a
+            href={waFeatured}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center bg-brand-red hover:bg-black text-white text-[13px] font-bold px-6 py-3 transition-colors"
+          >
+            Minta Penawaran WA
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
