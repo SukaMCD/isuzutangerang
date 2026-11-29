@@ -12,6 +12,16 @@
   "observability": {
     "enabled": true
   },
+  "routes": [
+    {
+      "pattern": "dealerisuzutangerang.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.dealerisuzutangerang.com",
+      "custom_domain": true
+    }
+  ],
   "d1_databases": [
     {
       "binding": "DB",
