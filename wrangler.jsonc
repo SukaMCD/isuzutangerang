@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "isuzutangerang",
-  "account_id": "cea2cd02060a70151f8c3690f1163cd9",
+  "account_id": "fc36e76065b7fba1d6eced09576bebf4",
   "main": "@astrojs/cloudflare/entrypoints/server",
   "compatibility_date": "2025-12-01",
   "compatibility_flags": ["nodejs_compat"],
@@ -16,7 +16,7 @@
     {
       "binding": "DB",
       "database_name": "isuzutangerang-db",
-      "database_id": "4e4a8eb4-5a9d-4a9d-ab6a-d58c8d6456fe",
+      "database_id": "95d24abc-a0d5-4513-801b-3452a5f48b17",
       "migrations_dir": "migrations"
     }
   ]
