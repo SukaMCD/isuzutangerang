@@ -5,7 +5,7 @@ import { getCloudflareEnv, getPublishedPosts } from '../lib/d1-posts';
 export const prerender = false;
 
 export const GET: APIRoute = async () => {
-  const baseUrl = 'https://isuzutangerang.id';
+  const baseUrl = 'https://dealerisuzutangerang.com';
   const today = new Date().toISOString().split('T')[0];
 
   const staticRoutes = [

@@ -4,7 +4,7 @@ import cloudflare from '@astrojs/cloudflare';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://isuzutangerang.id',
+  site: 'https://dealerisuzutangerang.com',
   trailingSlash: 'ignore',
   adapter: cloudflare({
     imageService: {

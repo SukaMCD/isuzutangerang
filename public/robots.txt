@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/
 
-Sitemap: https://isuzutangerang.id/sitemap.xml
+Sitemap: https://dealerisuzutangerang.com/sitemap.xml
